@@ -1,0 +1,31 @@
+{
+  "name": "restaurant-booking-app",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "expo": "~54.0.0",
+    "expo-status-bar": "~3.0.8",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "@react-navigation/native": "^6.1.9",
+    "@react-navigation/stack": "^6.3.20",
+    "@react-navigation/bottom-tabs": "^6.5.11",
+    "react-native-screens": "~4.16.0",
+    "react-native-safe-area-context": "5.6.0",
+    "react-native-gesture-handler": "~2.28.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react-native-reanimated": "~4.1.1",
+    "@react-native-community/datetimepicker": "8.4.4",
+    "react-native-modal": "^13.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0"
+  },
+  "private": true
+}

@@ -612,8 +612,8 @@ npm install @react-native-async-storage/async-storage
 ## Credits & Acknowledgments
 
 ### Developer
-**Student Name:** [Your Name]
-**Student ID:** [Your ID]
+**Student Name:** Jeremy Sean Sitranata
+**Student ID:** 2702362763
 **University:** BINUS University
 **Program:** Computer Science
 **Course:** COMP6923051 - Hybrid Application Development

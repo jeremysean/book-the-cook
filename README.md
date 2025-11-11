@@ -612,12 +612,12 @@ npm install @react-native-async-storage/async-storage
 ## Credits & Acknowledgments
 
 ### Developer
-**Student Name:** Jeremy Sean Sitranata
-**Student ID:** 2702362763
-**University:** BINUS University
-**Program:** Computer Science
-**Course:** COMP6923051 - Hybrid Application Development
-**Campus:** Semarang
+**Student Name:** Jeremy Sean Sitranata<br>
+**Student ID:** 2702362763<br>
+**University:** BINUS University<br>
+**Program:** Computer Science<br>
+**Course:** COMP6923051 - Hybrid Application Development<br>
+**Campus:** Semarang<br>
 
 ### Technologies Used
 - React Native - Mobile framework

@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import Modal from "react-native-modal";
 import { menuItems } from "../data/dummyData";
-import CustomCalendar from "./CustomCalendar";
+import CustomDateTimePicker from "./CustomDateTimePicker";
 import VisualTableMap from "./VisualTableMap";
 
 const { height } = Dimensions.get("window");
@@ -19,7 +19,7 @@ const { height } = Dimensions.get("window");
 const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedTime, setSelectedTime] = useState(new Date());
   const [selectedPartySize, setSelectedPartySize] = useState(2);
   const [selectedSeat, setSelectedSeat] = useState(null);
   const [menuOrders, setMenuOrders] = useState({});
@@ -32,23 +32,20 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
     return date.toISOString().split("T")[0];
   };
 
-  const generateTimeSlots = () => {
-    const slots = [];
-    for (let hour = 11; hour <= 21; hour++) {
-      slots.push(`${hour.toString().padStart(2, "0")}:00`);
-      if (hour < 21) {
-        slots.push(`${hour.toString().padStart(2, "0")}:30`);
-      }
-    }
-    return slots;
+  const formatTime = (date) => {
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const hour12 = hours % 12 || 12;
+    const period = hours >= 12 ? "PM" : "AM";
+    return `${hour12.toString().padStart(2, "0")}:${minutes
+      .toString()
+      .padStart(2, "0")} ${period}`;
   };
-
-  const allTimeSlots = generateTimeSlots();
 
   const handleNext = () => {
     if (currentStep === 1) {
-      if (!selectedDate || !selectedTime || !selectedPartySize) {
-        Alert.alert("Error", "Please select date, time, and party size");
+      if (!selectedDate || !selectedTime) {
+        Alert.alert("Error", "Please select date and time");
         return;
       }
       const suitable = availableSeats.filter(
@@ -94,7 +91,7 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
     const bookingData = {
       serviceId: service.id,
       date: formatDate(selectedDate),
-      time: selectedTime,
+      time: formatTime(selectedTime),
       partySize: selectedPartySize,
       zone: selectedSeatObj?.zone || "Indoor",
       seatNumber: selectedSeat,
@@ -109,7 +106,7 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
   const resetForm = () => {
     setCurrentStep(1);
     setSelectedDate(new Date());
-    setSelectedTime("");
+    setSelectedTime(new Date());
     setSelectedPartySize(2);
     setSelectedSeat(null);
     setMenuOrders({});
@@ -168,35 +165,20 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
     <ScrollView style={styles.stepContent} showsVerticalScrollIndicator={false}>
       <View style={styles.section}>
         <Text style={styles.label}>Select Date</Text>
-        <CustomCalendar
+        <CustomDateTimePicker
           selectedDate={selectedDate}
           onDateSelect={setSelectedDate}
+          mode="date"
         />
       </View>
 
       <View style={styles.section}>
         <Text style={styles.label}>Select Time</Text>
-        <View style={styles.timeGrid}>
-          {allTimeSlots.map((slot) => (
-            <TouchableOpacity
-              key={slot}
-              style={[
-                styles.timeSlotCompact,
-                selectedTime === slot && styles.timeSlotCompactSelected,
-              ]}
-              onPress={() => setSelectedTime(slot)}
-            >
-              <Text
-                style={[
-                  styles.timeSlotTextCompact,
-                  selectedTime === slot && styles.timeSlotTextCompactSelected,
-                ]}
-              >
-                {slot}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+        <CustomDateTimePicker
+          selectedDate={selectedTime}
+          onDateSelect={setSelectedTime}
+          mode="time"
+        />
       </View>
 
       <View style={styles.section}>
@@ -323,7 +305,9 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
             </View>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Time</Text>
-              <Text style={styles.summaryValue}>{selectedTime}</Text>
+              <Text style={styles.summaryValue}>
+                {formatTime(selectedTime)}
+              </Text>
             </View>
             <View style={styles.summaryRow}>
               <Text style={styles.summaryLabel}>Party Size</Text>
@@ -387,6 +371,8 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
       style={styles.modal}
       animationIn="slideInUp"
       animationOut="slideOutDown"
+      useNativeDriver={true}
+      hideModalContentWhileAnimating={true}
     >
       <View style={styles.container}>
         <View style={styles.header}>
@@ -615,33 +601,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#666",
     marginBottom: 12,
-  },
-  timeGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  timeSlotCompact: {
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    backgroundColor: "#f8f9fa",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-    minWidth: 70,
-    alignItems: "center",
-  },
-  timeSlotCompactSelected: {
-    backgroundColor: "#e74c3c",
-    borderColor: "#e74c3c",
-  },
-  timeSlotTextCompact: {
-    fontSize: 14,
-    color: "#666",
-  },
-  timeSlotTextCompactSelected: {
-    color: "#fff",
-    fontWeight: "600",
   },
   partySizeCounter: {
     flexDirection: "row",

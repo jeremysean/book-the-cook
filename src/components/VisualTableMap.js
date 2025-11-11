@@ -5,7 +5,10 @@ import {
   TouchableOpacity,
   StyleSheet,
   ScrollView,
+  Dimensions,
 } from "react-native";
+
+const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
 const VisualTableMap = ({
   restaurantId,
@@ -25,8 +28,8 @@ const VisualTableMap = ({
           {
             id: 101,
             number: "A1",
-            x: 20,
-            y: 20,
+            x: 30,
+            y: 30,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -34,8 +37,8 @@ const VisualTableMap = ({
           {
             id: 102,
             number: "A2",
-            x: 20,
-            y: 120,
+            x: 30,
+            y: 140,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -43,8 +46,8 @@ const VisualTableMap = ({
           {
             id: 103,
             number: "A3",
-            x: 120,
-            y: 20,
+            x: 160,
+            y: 30,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -52,8 +55,8 @@ const VisualTableMap = ({
           {
             id: 104,
             number: "A4",
-            x: 120,
-            y: 120,
+            x: 160,
+            y: 140,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -61,8 +64,8 @@ const VisualTableMap = ({
           {
             id: 105,
             number: "B1",
-            x: 220,
-            y: 20,
+            x: 300,
+            y: 30,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -70,8 +73,8 @@ const VisualTableMap = ({
           {
             id: 106,
             number: "B2",
-            x: 220,
-            y: 120,
+            x: 300,
+            y: 140,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -81,8 +84,8 @@ const VisualTableMap = ({
           {
             id: 108,
             number: "C1",
-            x: 50,
-            y: 60,
+            x: 60,
+            y: 70,
             zone: "Bar",
             capacity: 2,
             zoneColor: "#ff6b6b",
@@ -90,8 +93,8 @@ const VisualTableMap = ({
           {
             id: 109,
             number: "C2",
-            x: 150,
-            y: 60,
+            x: 180,
+            y: 70,
             zone: "Bar",
             capacity: 2,
             zoneColor: "#ff6b6b",
@@ -99,8 +102,8 @@ const VisualTableMap = ({
           {
             id: 110,
             number: "C3",
-            x: 250,
-            y: 60,
+            x: 300,
+            y: 70,
             zone: "Bar",
             capacity: 4,
             zoneColor: "#ff6b6b",
@@ -116,8 +119,8 @@ const VisualTableMap = ({
           {
             id: 201,
             number: "T1",
-            x: 30,
-            y: 30,
+            x: 40,
+            y: 40,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -125,8 +128,8 @@ const VisualTableMap = ({
           {
             id: 202,
             number: "T2",
-            x: 130,
-            y: 30,
+            x: 170,
+            y: 40,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -134,8 +137,8 @@ const VisualTableMap = ({
           {
             id: 203,
             number: "T3",
-            x: 230,
-            y: 30,
+            x: 300,
+            y: 40,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -143,8 +146,8 @@ const VisualTableMap = ({
           {
             id: 208,
             number: "W1",
-            x: 30,
-            y: 130,
+            x: 40,
+            y: 160,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -152,8 +155,8 @@ const VisualTableMap = ({
           {
             id: 209,
             number: "W2",
-            x: 130,
-            y: 130,
+            x: 170,
+            y: 160,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -163,8 +166,8 @@ const VisualTableMap = ({
           {
             id: 205,
             number: "O1",
-            x: 60,
-            y: 50,
+            x: 70,
+            y: 60,
             zone: "Outdoor",
             capacity: 2,
             zoneColor: "#95e1d3",
@@ -172,8 +175,8 @@ const VisualTableMap = ({
           {
             id: 206,
             number: "O2",
-            x: 160,
-            y: 50,
+            x: 200,
+            y: 60,
             zone: "Outdoor",
             capacity: 4,
             zoneColor: "#95e1d3",
@@ -181,8 +184,8 @@ const VisualTableMap = ({
           {
             id: 207,
             number: "O3",
-            x: 260,
-            y: 50,
+            x: 330,
+            y: 60,
             zone: "Outdoor",
             capacity: 4,
             zoneColor: "#95e1d3",
@@ -198,8 +201,8 @@ const VisualTableMap = ({
           {
             id: 301,
             number: "I1",
-            x: 40,
-            y: 40,
+            x: 50,
+            y: 50,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -207,8 +210,8 @@ const VisualTableMap = ({
           {
             id: 302,
             number: "I2",
-            x: 140,
-            y: 40,
+            x: 180,
+            y: 50,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -216,8 +219,8 @@ const VisualTableMap = ({
           {
             id: 303,
             number: "I3",
-            x: 240,
-            y: 40,
+            x: 310,
+            y: 50,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -225,8 +228,8 @@ const VisualTableMap = ({
           {
             id: 304,
             number: "I4",
-            x: 40,
-            y: 120,
+            x: 50,
+            y: 150,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -234,8 +237,8 @@ const VisualTableMap = ({
           {
             id: 305,
             number: "I5",
-            x: 140,
-            y: 120,
+            x: 180,
+            y: 150,
             zone: "Indoor",
             capacity: 6,
             zoneColor: "#4a90e2",
@@ -245,8 +248,8 @@ const VisualTableMap = ({
           {
             id: 306,
             number: "O1",
-            x: 50,
-            y: 50,
+            x: 60,
+            y: 60,
             zone: "Outdoor",
             capacity: 2,
             zoneColor: "#95e1d3",
@@ -254,8 +257,8 @@ const VisualTableMap = ({
           {
             id: 307,
             number: "O2",
-            x: 170,
-            y: 50,
+            x: 220,
+            y: 60,
             zone: "Outdoor",
             capacity: 4,
             zoneColor: "#95e1d3",
@@ -263,8 +266,8 @@ const VisualTableMap = ({
           {
             id: 308,
             number: "O3",
-            x: 50,
-            y: 130,
+            x: 60,
+            y: 160,
             zone: "Outdoor",
             capacity: 6,
             zoneColor: "#95e1d3",
@@ -280,8 +283,8 @@ const VisualTableMap = ({
           {
             id: 401,
             number: "M1",
-            x: 30,
-            y: 30,
+            x: 40,
+            y: 40,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -289,8 +292,8 @@ const VisualTableMap = ({
           {
             id: 402,
             number: "M2",
-            x: 130,
-            y: 30,
+            x: 170,
+            y: 40,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -298,8 +301,8 @@ const VisualTableMap = ({
           {
             id: 403,
             number: "M3",
-            x: 230,
-            y: 30,
+            x: 300,
+            y: 40,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -307,8 +310,8 @@ const VisualTableMap = ({
           {
             id: 408,
             number: "W1",
-            x: 30,
-            y: 130,
+            x: 40,
+            y: 160,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -316,8 +319,8 @@ const VisualTableMap = ({
           {
             id: 409,
             number: "W2",
-            x: 230,
-            y: 130,
+            x: 300,
+            y: 160,
             zone: "Window",
             capacity: 4,
             zoneColor: "#50c878",
@@ -327,8 +330,8 @@ const VisualTableMap = ({
           {
             id: 405,
             number: "G1",
-            x: 60,
-            y: 60,
+            x: 70,
+            y: 70,
             zone: "Garden",
             capacity: 2,
             zoneColor: "#95e1d3",
@@ -336,8 +339,8 @@ const VisualTableMap = ({
           {
             id: 406,
             number: "G2",
-            x: 180,
-            y: 60,
+            x: 220,
+            y: 70,
             zone: "Garden",
             capacity: 4,
             zoneColor: "#95e1d3",
@@ -345,8 +348,8 @@ const VisualTableMap = ({
           {
             id: 407,
             number: "G3",
-            x: 120,
-            y: 130,
+            x: 145,
+            y: 160,
             zone: "Garden",
             capacity: 6,
             zoneColor: "#95e1d3",
@@ -362,8 +365,8 @@ const VisualTableMap = ({
           {
             id: 501,
             number: "B1",
-            x: 40,
-            y: 40,
+            x: 50,
+            y: 50,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -371,8 +374,8 @@ const VisualTableMap = ({
           {
             id: 502,
             number: "B2",
-            x: 140,
-            y: 40,
+            x: 180,
+            y: 50,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -380,8 +383,8 @@ const VisualTableMap = ({
           {
             id: 503,
             number: "B3",
-            x: 240,
-            y: 40,
+            x: 310,
+            y: 50,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -389,8 +392,8 @@ const VisualTableMap = ({
           {
             id: 508,
             number: "W1",
-            x: 140,
-            y: 120,
+            x: 180,
+            y: 150,
             zone: "Window",
             capacity: 2,
             zoneColor: "#50c878",
@@ -400,8 +403,8 @@ const VisualTableMap = ({
           {
             id: 504,
             number: "BA1",
-            x: 50,
-            y: 50,
+            x: 60,
+            y: 60,
             zone: "Bar",
             capacity: 2,
             zoneColor: "#ff6b6b",
@@ -409,8 +412,8 @@ const VisualTableMap = ({
           {
             id: 505,
             number: "BA2",
-            x: 150,
-            y: 50,
+            x: 180,
+            y: 60,
             zone: "Bar",
             capacity: 2,
             zoneColor: "#ff6b6b",
@@ -418,8 +421,8 @@ const VisualTableMap = ({
           {
             id: 506,
             number: "BA3",
-            x: 250,
-            y: 50,
+            x: 300,
+            y: 60,
             zone: "Bar",
             capacity: 2,
             zoneColor: "#ff6b6b",
@@ -427,8 +430,8 @@ const VisualTableMap = ({
           {
             id: 507,
             number: "BA4",
-            x: 150,
-            y: 120,
+            x: 180,
+            y: 150,
             zone: "Bar",
             capacity: 4,
             zoneColor: "#ff6b6b",
@@ -444,8 +447,8 @@ const VisualTableMap = ({
           {
             id: 601,
             number: "G1",
-            x: 30,
-            y: 40,
+            x: 40,
+            y: 50,
             zone: "Indoor",
             capacity: 2,
             zoneColor: "#4a90e2",
@@ -453,8 +456,8 @@ const VisualTableMap = ({
           {
             id: 602,
             number: "G2",
-            x: 130,
-            y: 40,
+            x: 170,
+            y: 50,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -462,8 +465,8 @@ const VisualTableMap = ({
           {
             id: 603,
             number: "G3",
-            x: 230,
-            y: 40,
+            x: 300,
+            y: 50,
             zone: "Indoor",
             capacity: 4,
             zoneColor: "#4a90e2",
@@ -471,8 +474,8 @@ const VisualTableMap = ({
           {
             id: 604,
             number: "G4",
-            x: 130,
-            y: 120,
+            x: 170,
+            y: 150,
             zone: "Indoor",
             capacity: 6,
             zoneColor: "#4a90e2",
@@ -482,8 +485,8 @@ const VisualTableMap = ({
           {
             id: 605,
             number: "OD1",
-            x: 40,
-            y: 50,
+            x: 50,
+            y: 60,
             zone: "Outdoor",
             capacity: 2,
             zoneColor: "#95e1d3",
@@ -491,8 +494,8 @@ const VisualTableMap = ({
           {
             id: 606,
             number: "OD2",
-            x: 140,
-            y: 50,
+            x: 180,
+            y: 60,
             zone: "Outdoor",
             capacity: 4,
             zoneColor: "#95e1d3",
@@ -500,8 +503,8 @@ const VisualTableMap = ({
           {
             id: 607,
             number: "OD3",
-            x: 240,
-            y: 50,
+            x: 310,
+            y: 60,
             zone: "Outdoor",
             capacity: 6,
             zoneColor: "#95e1d3",
@@ -509,8 +512,8 @@ const VisualTableMap = ({
           {
             id: 608,
             number: "OD4",
-            x: 140,
-            y: 130,
+            x: 180,
+            y: 160,
             zone: "Outdoor",
             capacity: 8,
             zoneColor: "#95e1d3",
@@ -568,6 +571,129 @@ const VisualTableMap = ({
     );
   };
 
+  const renderChair = (position, isOccupied, isSelected) => {
+    const chairStyle = isSelected
+      ? styles.chairSelected
+      : isOccupied
+      ? styles.chairOccupied
+      : styles.chair;
+
+    return <View style={[chairStyle, position]} />;
+  };
+
+  const renderTableWithChairs = (table) => {
+    const available = isSeatAvailable(table.id);
+    const suitable = isSeatSuitable(table);
+    const selected = selectedSeat === table.number;
+    const isOccupied = !available;
+
+    const tableSize = table.capacity <= 2 ? 70 : table.capacity <= 4 ? 90 : 110;
+    const chairSize = { width: 20, height: 12 };
+
+    return (
+      <View
+        key={table.id}
+        style={[
+          styles.tableContainer,
+          { position: "absolute", left: table.x, top: table.y },
+        ]}
+      >
+        {renderChair(
+          { top: -15, left: tableSize / 2 - chairSize.width / 2 },
+          isOccupied,
+          selected
+        )}
+
+        {table.capacity >= 2 &&
+          renderChair(
+            { bottom: -15, left: tableSize / 2 - chairSize.width / 2 },
+            isOccupied,
+            selected
+          )}
+
+        {table.capacity >= 4 &&
+          renderChair(
+            {
+              left: -24,
+              top: tableSize / 2 - chairSize.width / 2,
+              transform: [{ rotate: "90deg" }],
+            },
+            isOccupied,
+            selected
+          )}
+
+        {table.capacity >= 4 &&
+          renderChair(
+            {
+              right: -24,
+              top: tableSize / 2 - chairSize.width / 2,
+              transform: [{ rotate: "90deg" }],
+            },
+            isOccupied,
+            selected
+          )}
+
+        {table.capacity >= 6 && (
+          <>
+            {renderChair(
+              { top: -15, left: tableSize / 4 - chairSize.width / 2 },
+              isOccupied,
+              selected
+            )}
+            {renderChair(
+              { top: -15, right: tableSize / 4 - chairSize.width / 2 },
+              isOccupied,
+              selected
+            )}
+          </>
+        )}
+
+        {table.capacity >= 8 && (
+          <>
+            {renderChair(
+              { bottom: -15, left: tableSize / 4 - chairSize.width / 2 },
+              isOccupied,
+              selected
+            )}
+            {renderChair(
+              { bottom: -15, right: tableSize / 4 - chairSize.width / 2 },
+              isOccupied,
+              selected
+            )}
+          </>
+        )}
+
+        <TouchableOpacity
+          style={[
+            getTableStyle(table),
+            { width: tableSize, height: tableSize },
+          ]}
+          onPress={() => handleTablePress(table)}
+          disabled={!available || !suitable}
+        >
+          <Text
+            style={[
+              styles.tableNumber,
+              selected && styles.tableNumberSelected,
+              !available && styles.tableNumberUnavailable,
+            ]}
+          >
+            {table.number}
+          </Text>
+          <Text
+            style={[
+              styles.tableCapacity,
+              selected && styles.tableCapacitySelected,
+              !available && styles.tableCapacityUnavailable,
+            ]}
+          >
+            {table.capacity}p
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -598,43 +724,23 @@ const VisualTableMap = ({
 
       {renderZoneLegend()}
 
-      <View style={styles.mapContainer}>
-        <View style={styles.map}>
-          {currentTables.map((table) => (
-            <TouchableOpacity
-              key={table.id}
-              style={[
-                getTableStyle(table),
-                {
-                  position: "absolute",
-                  left: table.x,
-                  top: table.y,
-                },
-              ]}
-              onPress={() => handleTablePress(table)}
-              disabled={!isSeatAvailable(table.id) || !isSeatSuitable(table)}
-            >
-              <Text
-                style={[
-                  styles.tableNumber,
-                  selectedSeat === table.number && styles.tableNumberSelected,
-                  !isSeatAvailable(table.id) && styles.tableNumberUnavailable,
-                ]}
-              >
-                {table.number}
-              </Text>
-              <Text
-                style={[
-                  styles.tableCapacity,
-                  selectedSeat === table.number && styles.tableCapacitySelected,
-                  !isSeatAvailable(table.id) && styles.tableCapacityUnavailable,
-                ]}
-              >
-                {table.capacity}p
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+      <View style={styles.mapWrapper}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={true}
+          contentContainerStyle={styles.mapScrollContent}
+        >
+          <ScrollView
+            showsVerticalScrollIndicator={true}
+            contentContainerStyle={styles.mapScrollContent}
+          >
+            <View style={styles.mapContainer}>
+              <View style={styles.map}>
+                {currentTables.map((table) => renderTableWithChairs(table))}
+              </View>
+            </View>
+          </ScrollView>
+        </ScrollView>
       </View>
 
       <View style={styles.statusLegend}>
@@ -705,22 +811,29 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#666",
   },
-  mapContainer: {
+  mapWrapper: {
     backgroundColor: "#f8f9fa",
     borderRadius: 12,
-    padding: 16,
-    minHeight: 250,
     borderWidth: 1,
     borderColor: "#e0e0e0",
+    height: 350,
+  },
+  mapScrollContent: {
+    padding: 16,
+  },
+  mapContainer: {
+    minWidth: 450,
+    minHeight: 280,
   },
   map: {
     position: "relative",
     width: "100%",
-    height: 200,
+    height: "100%",
+  },
+  tableContainer: {
+    position: "absolute",
   },
   table: {
-    width: 60,
-    height: 60,
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
@@ -731,8 +844,6 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   tableSelected: {
-    width: 60,
-    height: 60,
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
@@ -746,8 +857,6 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   tableUnavailable: {
-    width: 60,
-    height: 60,
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
@@ -755,8 +864,6 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   tableUnsuitable: {
-    width: 60,
-    height: 60,
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
@@ -787,6 +894,28 @@ const styles = StyleSheet.create({
   },
   tableCapacityUnavailable: {
     color: "#999",
+  },
+  chair: {
+    position: "absolute",
+    width: 20,
+    height: 12,
+    backgroundColor: "#95a5a6",
+    borderRadius: 4,
+  },
+  chairOccupied: {
+    position: "absolute",
+    width: 20,
+    height: 12,
+    backgroundColor: "#7f8c8d",
+    borderRadius: 4,
+    opacity: 0.5,
+  },
+  chairSelected: {
+    position: "absolute",
+    width: 20,
+    height: 12,
+    backgroundColor: "#c0392b",
+    borderRadius: 4,
   },
   statusLegend: {
     flexDirection: "row",

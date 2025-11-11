@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 const ServiceCard = ({ service, onPress }) => {
   return (
@@ -13,13 +14,17 @@ const ServiceCard = ({ service, onPress }) => {
 
         <View style={styles.infoRow}>
           <View style={styles.ratingContainer}>
-            <Text style={styles.rating}>⭐ {service.rating}</Text>
+            <Ionicons name="star" size={14} color="#FFB800" />
+            <Text style={styles.rating}> {service.rating}</Text>
             <Text style={styles.reviews}>({service.totalReviews} reviews)</Text>
           </View>
         </View>
 
         <View style={styles.detailsRow}>
-          <Text style={styles.duration}>⏱️ {service.duration}</Text>
+          <View style={styles.durationContainer}>
+            <Ionicons name="time-outline" size={14} color="#666" />
+            <Text style={styles.duration}> {service.duration}</Text>
+          </View>
           <Text style={styles.price}>{service.displayPrice}</Text>
         </View>
 
@@ -90,6 +95,10 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
     borderBottomWidth: 1,
     borderBottomColor: "#f0f0f0",
+  },
+  durationContainer: {
+    flexDirection: "row",
+    alignItems: "center",
   },
   duration: {
     fontSize: 14,

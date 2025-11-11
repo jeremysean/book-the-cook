@@ -1,7 +1,7 @@
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 import ServiceListScreen from "../screens/ServiceListScreen";
 import ServiceDetailScreen from "../screens/ServiceDetailScreen";
@@ -23,32 +23,22 @@ const ServicesStack = () => {
   );
 };
 
-const TabIcon = ({ label, focused }) => {
-  const icons = {
-    Services: "🍽️",
-    "My Bookings": "📅",
-  };
-
-  return (
-    <Text
-      style={{
-        fontSize: 24,
-        opacity: focused ? 1 : 0.5,
-      }}
-    >
-      {icons[label]}
-    </Text>
-  );
-};
-
 const AppNavigator = () => {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarIcon: ({ focused }) => (
-          <TabIcon label={route.name} focused={focused} />
-        ),
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+
+          if (route.name === "Services") {
+            iconName = focused ? "restaurant" : "restaurant-outline";
+          } else if (route.name === "My Bookings") {
+            iconName = focused ? "calendar" : "calendar-outline";
+          }
+
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
         tabBarActiveTintColor: "#e74c3c",
         tabBarInactiveTintColor: "#999",
         tabBarStyle: {

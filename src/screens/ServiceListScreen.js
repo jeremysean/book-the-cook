@@ -8,6 +8,7 @@ import {
   TextInput,
   RefreshControl,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
 import { services } from "../data/dummyData";
 import ServiceCard from "../components/ServiceCard";
@@ -42,12 +43,17 @@ const ServiceListScreen = ({ navigation }) => {
           <Text style={styles.subtitle}>Find your perfect dining spot</Text>
         </View>
         <TouchableOpacity onPress={logout} style={styles.logoutButton}>
-          <Text style={styles.logoutText}>Logout</Text>
+          <Ionicons name="log-out-outline" size={20} color="#e74c3c" />
         </TouchableOpacity>
       </View>
 
       <View style={styles.searchContainer}>
-        <Text style={styles.searchIcon}>🔍</Text>
+        <Ionicons
+          name="search-outline"
+          size={20}
+          color="#999"
+          style={styles.searchIcon}
+        />
         <TextInput
           style={styles.searchInput}
           placeholder="Search restaurants or cuisine..."
@@ -60,7 +66,7 @@ const ServiceListScreen = ({ navigation }) => {
         />
         {searchQuery.length > 0 && (
           <TouchableOpacity onPress={() => setSearchQuery("")}>
-            <Text style={styles.clearIcon}>✕</Text>
+            <Ionicons name="close-circle" size={20} color="#999" />
           </TouchableOpacity>
         )}
       </View>
@@ -73,7 +79,7 @@ const ServiceListScreen = ({ navigation }) => {
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Text style={styles.emptyIcon}>🔍</Text>
+      <Ionicons name="restaurant-outline" size={64} color="#ddd" />
       <Text style={styles.emptyText}>No restaurants found</Text>
       <Text style={styles.emptySubtext}>Try adjusting your search</Text>
     </View>
@@ -133,15 +139,12 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   logoutButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: "#f8f9fa",
-    borderRadius: 8,
-  },
-  logoutText: {
-    fontSize: 14,
-    color: "#e74c3c",
-    fontWeight: "600",
+    alignItems: "center",
+    justifyContent: "center",
   },
   searchContainer: {
     flexDirection: "row",
@@ -153,18 +156,12 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   searchIcon: {
-    fontSize: 18,
     marginRight: 8,
   },
   searchInput: {
     flex: 1,
     fontSize: 16,
     color: "#1a1a1a",
-  },
-  clearIcon: {
-    fontSize: 18,
-    color: "#999",
-    padding: 4,
   },
   sectionTitle: {
     fontSize: 18,
@@ -177,14 +174,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingVertical: 60,
   },
-  emptyIcon: {
-    fontSize: 64,
-    marginBottom: 16,
-  },
   emptyText: {
     fontSize: 18,
     fontWeight: "600",
     color: "#1a1a1a",
+    marginTop: 16,
     marginBottom: 8,
   },
   emptySubtext: {

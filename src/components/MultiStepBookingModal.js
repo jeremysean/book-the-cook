@@ -6,17 +6,11 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  Platform,
   Alert,
   Dimensions,
 } from "react-native";
 import Modal from "react-native-modal";
-import {
-  timeSlots,
-  partySizes,
-  restaurantSeats,
-  menuItems,
-} from "../data/dummyData";
+import { menuItems } from "../data/dummyData";
 import CustomCalendar from "./CustomCalendar";
 import VisualTableMap from "./VisualTableMap";
 
@@ -27,7 +21,6 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedTime, setSelectedTime] = useState("");
   const [selectedPartySize, setSelectedPartySize] = useState(2);
-  const [selectedZone, setSelectedZone] = useState(null);
   const [selectedSeat, setSelectedSeat] = useState(null);
   const [menuOrders, setMenuOrders] = useState({});
   const [notes, setNotes] = useState("");
@@ -118,7 +111,6 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
     setSelectedDate(new Date());
     setSelectedTime("");
     setSelectedPartySize(2);
-    setSelectedZone(null);
     setSelectedSeat(null);
     setMenuOrders({});
     setNotes("");
@@ -184,27 +176,27 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
 
       <View style={styles.section}>
         <Text style={styles.label}>Select Time</Text>
-        <ScrollView style={styles.timePickerScroll} nestedScrollEnabled>
+        <View style={styles.timeGrid}>
           {allTimeSlots.map((slot) => (
             <TouchableOpacity
               key={slot}
               style={[
-                styles.timeSlotVertical,
-                selectedTime === slot && styles.timeSlotVerticalSelected,
+                styles.timeSlotCompact,
+                selectedTime === slot && styles.timeSlotCompactSelected,
               ]}
               onPress={() => setSelectedTime(slot)}
             >
               <Text
                 style={[
-                  styles.timeSlotTextVertical,
-                  selectedTime === slot && styles.timeSlotTextVerticalSelected,
+                  styles.timeSlotTextCompact,
+                  selectedTime === slot && styles.timeSlotTextCompactSelected,
                 ]}
               >
                 {slot}
               </Text>
             </TouchableOpacity>
           ))}
-        </ScrollView>
+        </View>
       </View>
 
       <View style={styles.section}>
@@ -437,6 +429,73 @@ const MultiStepBookingModal = ({ visible, onClose, service, onSubmit }) => {
   );
 };
 
+const restaurantSeats = {
+  1: [
+    { id: 101, number: "A1", zone: "Indoor", capacity: 2, available: true },
+    { id: 102, number: "A2", zone: "Indoor", capacity: 2, available: false },
+    { id: 103, number: "A3", zone: "Indoor", capacity: 4, available: true },
+    { id: 104, number: "A4", zone: "Indoor", capacity: 4, available: true },
+    { id: 105, number: "B1", zone: "Window", capacity: 2, available: true },
+    { id: 106, number: "B2", zone: "Window", capacity: 2, available: true },
+    { id: 107, number: "B3", zone: "Window", capacity: 4, available: false },
+    { id: 108, number: "C1", zone: "Bar", capacity: 2, available: true },
+    { id: 109, number: "C2", zone: "Bar", capacity: 2, available: false },
+    { id: 110, number: "C3", zone: "Bar", capacity: 4, available: true },
+  ],
+  2: [
+    { id: 201, number: "T1", zone: "Indoor", capacity: 2, available: true },
+    { id: 202, number: "T2", zone: "Indoor", capacity: 4, available: true },
+    { id: 203, number: "T3", zone: "Indoor", capacity: 4, available: false },
+    { id: 204, number: "T4", zone: "Indoor", capacity: 6, available: true },
+    { id: 205, number: "O1", zone: "Outdoor", capacity: 2, available: true },
+    { id: 206, number: "O2", zone: "Outdoor", capacity: 4, available: true },
+    { id: 207, number: "O3", zone: "Outdoor", capacity: 4, available: false },
+    { id: 208, number: "W1", zone: "Window", capacity: 2, available: true },
+    { id: 209, number: "W2", zone: "Window", capacity: 2, available: true },
+  ],
+  3: [
+    { id: 301, number: "I1", zone: "Indoor", capacity: 2, available: true },
+    { id: 302, number: "I2", zone: "Indoor", capacity: 2, available: true },
+    { id: 303, number: "I3", zone: "Indoor", capacity: 4, available: false },
+    { id: 304, number: "I4", zone: "Indoor", capacity: 4, available: true },
+    { id: 305, number: "I5", zone: "Indoor", capacity: 6, available: true },
+    { id: 306, number: "O1", zone: "Outdoor", capacity: 2, available: true },
+    { id: 307, number: "O2", zone: "Outdoor", capacity: 4, available: true },
+    { id: 308, number: "O3", zone: "Outdoor", capacity: 6, available: false },
+  ],
+  4: [
+    { id: 401, number: "M1", zone: "Indoor", capacity: 2, available: true },
+    { id: 402, number: "M2", zone: "Indoor", capacity: 4, available: true },
+    { id: 403, number: "M3", zone: "Indoor", capacity: 4, available: false },
+    { id: 404, number: "M4", zone: "Indoor", capacity: 6, available: true },
+    { id: 405, number: "G1", zone: "Outdoor", capacity: 2, available: true },
+    { id: 406, number: "G2", zone: "Outdoor", capacity: 4, available: true },
+    { id: 407, number: "G3", zone: "Outdoor", capacity: 6, available: false },
+    { id: 408, number: "W1", zone: "Window", capacity: 2, available: true },
+    { id: 409, number: "W2", zone: "Window", capacity: 4, available: true },
+  ],
+  5: [
+    { id: 501, number: "B1", zone: "Indoor", capacity: 2, available: true },
+    { id: 502, number: "B2", zone: "Indoor", capacity: 2, available: false },
+    { id: 503, number: "B3", zone: "Indoor", capacity: 4, available: true },
+    { id: 504, number: "BA1", zone: "Bar", capacity: 2, available: true },
+    { id: 505, number: "BA2", zone: "Bar", capacity: 2, available: true },
+    { id: 506, number: "BA3", zone: "Bar", capacity: 2, available: false },
+    { id: 507, number: "BA4", zone: "Bar", capacity: 4, available: true },
+    { id: 508, number: "W1", zone: "Window", capacity: 2, available: true },
+  ],
+  6: [
+    { id: 601, number: "G1", zone: "Indoor", capacity: 2, available: true },
+    { id: 602, number: "G2", zone: "Indoor", capacity: 4, available: true },
+    { id: 603, number: "G3", zone: "Indoor", capacity: 4, available: false },
+    { id: 604, number: "G4", zone: "Indoor", capacity: 6, available: true },
+    { id: 605, number: "OD1", zone: "Outdoor", capacity: 2, available: true },
+    { id: 606, number: "OD2", zone: "Outdoor", capacity: 4, available: true },
+    { id: 607, number: "OD3", zone: "Outdoor", capacity: 6, available: true },
+    { id: 608, number: "OD4", zone: "Outdoor", capacity: 8, available: false },
+  ],
+};
+
 const styles = StyleSheet.create({
   modal: {
     margin: 0,
@@ -556,42 +615,31 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: "#666",
     marginBottom: 12,
-    marginTop: -8,
   },
-  dateButton: {
+  timeGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  timeSlotCompact: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: 8,
     backgroundColor: "#f8f9fa",
-    padding: 16,
-    borderRadius: 12,
     borderWidth: 1,
     borderColor: "#e0e0e0",
+    minWidth: 70,
+    alignItems: "center",
   },
-  dateButtonText: {
-    fontSize: 16,
-    color: "#1a1a1a",
-    textAlign: "center",
-  },
-  timePickerScroll: {
-    maxHeight: 200,
-    backgroundColor: "#f8f9fa",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-  },
-  timeSlotVertical: {
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
-  },
-  timeSlotVerticalSelected: {
+  timeSlotCompactSelected: {
     backgroundColor: "#e74c3c",
+    borderColor: "#e74c3c",
   },
-  timeSlotTextVertical: {
-    fontSize: 16,
-    color: "#1a1a1a",
-    textAlign: "center",
+  timeSlotTextCompact: {
+    fontSize: 14,
+    color: "#666",
   },
-  timeSlotTextVerticalSelected: {
+  timeSlotTextCompactSelected: {
     color: "#fff",
     fontWeight: "600",
   },
@@ -625,124 +673,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 40,
     minWidth: 120,
     textAlign: "center",
-  },
-  timeSlotContainer: {
-    flexDirection: "row",
-    gap: 8,
-  },
-  timeSlot: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 8,
-    backgroundColor: "#f8f9fa",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-  },
-  timeSlotSelected: {
-    backgroundColor: "#e74c3c",
-    borderColor: "#e74c3c",
-  },
-  timeSlotText: {
-    fontSize: 14,
-    color: "#666",
-  },
-  timeSlotTextSelected: {
-    color: "#fff",
-    fontWeight: "600",
-  },
-  partySizeContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  partySize: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 8,
-    backgroundColor: "#f8f9fa",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-  },
-  partySizeSelected: {
-    backgroundColor: "#e74c3c",
-    borderColor: "#e74c3c",
-  },
-  partySizeText: {
-    fontSize: 14,
-    color: "#666",
-  },
-  partySizeTextSelected: {
-    color: "#fff",
-    fontWeight: "600",
-  },
-  zoneContainer: {
-    gap: 12,
-  },
-  zone: {
-    padding: 16,
-    borderRadius: 12,
-    backgroundColor: "#f8f9fa",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-  },
-  zoneSelected: {
-    backgroundColor: "#e74c3c20",
-    borderColor: "#e74c3c",
-  },
-  zoneName: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#1a1a1a",
-    marginBottom: 4,
-  },
-  zoneNameSelected: {
-    color: "#e74c3c",
-  },
-  zoneDescription: {
-    fontSize: 13,
-    color: "#666",
-  },
-  seatContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 8,
-  },
-  seatButton: {
-    width: 70,
-    padding: 12,
-    borderRadius: 8,
-    backgroundColor: "#f8f9fa",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-    alignItems: "center",
-  },
-  seatUnavailable: {
-    backgroundColor: "#f5f5f5",
-    borderColor: "#ddd",
-    opacity: 0.5,
-  },
-  seatSelected: {
-    backgroundColor: "#e74c3c",
-    borderColor: "#e74c3c",
-  },
-  seatNumber: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#1a1a1a",
-    marginBottom: 4,
-  },
-  seatNumberUnavailable: {
-    color: "#999",
-  },
-  seatNumberSelected: {
-    color: "#fff",
-  },
-  seatCapacity: {
-    fontSize: 11,
-    color: "#666",
-  },
-  seatCapacitySelected: {
-    color: "#fff",
   },
   menuContainer: {
     gap: 12,

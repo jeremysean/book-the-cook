@@ -1,29 +1,20 @@
-import React from "react";
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  Alert,
-} from "react-native";
+import React, { useState } from "react";
+import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
+import CancelBookingModal from "./CancelBookingModal";
 
 const BookingCard = ({ booking }) => {
   const { cancelBooking } = useApp();
+  const [cancelModalVisible, setCancelModalVisible] = useState(false);
+
   const handleCancelBooking = () => {
-    Alert.alert(
-      "Cancel Booking",
-      "Are you sure you want to cancel this booking?",
-      [
-        { text: "No", style: "cancel" },
-        {
-          text: "Yes, Cancel",
-          style: "destructive",
-          onPress: () => cancelBooking(booking.id),
-        },
-      ]
-    );
+    setCancelModalVisible(true);
+  };
+
+  const confirmCancelBooking = () => {
+    cancelBooking(booking.id);
+    setCancelModalVisible(false);
   };
 
   const getStatusColor = (status) => {
@@ -83,29 +74,54 @@ const BookingCard = ({ booking }) => {
         </View>
 
         <View style={styles.detailRow}>
-          <Text style={styles.icon}>📅</Text>
+          <Ionicons
+            name="calendar-outline"
+            size={16}
+            color="#e74c3c"
+            style={styles.icon}
+          />
           <Text style={styles.detailText}>{booking.date}</Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Text style={styles.icon}>🕐</Text>
+          <Ionicons
+            name="time-outline"
+            size={16}
+            color="#e74c3c"
+            style={styles.icon}
+          />
           <Text style={styles.detailText}>{booking.time}</Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Text style={styles.icon}>👥</Text>
+          <Ionicons
+            name="people-outline"
+            size={16}
+            color="#e74c3c"
+            style={styles.icon}
+          />
           <Text style={styles.detailText}>{booking.partySize} people</Text>
         </View>
 
         <View style={styles.detailRow}>
-          <Text style={styles.icon}>📍</Text>
+          <Ionicons
+            name="location-outline"
+            size={16}
+            color="#e74c3c"
+            style={styles.icon}
+          />
           <Text style={styles.detailText}>{booking.zone}</Text>
         </View>
 
         {booking.seatNumber && (
           <View style={styles.detailRow}>
-            <Text style={styles.icon}>💺</Text>
-            <Text style={styles.detailText}>Seat {booking.seatNumber}</Text>
+            <Ionicons
+              name="restaurant-outline"
+              size={16}
+              color="#e74c3c"
+              style={styles.icon}
+            />
+            <Text style={styles.detailText}>Table {booking.seatNumber}</Text>
           </View>
         )}
 
@@ -155,6 +171,13 @@ const BookingCard = ({ booking }) => {
           </TouchableOpacity>
         )}
       </View>
+
+      <CancelBookingModal
+        visible={cancelModalVisible}
+        onClose={() => setCancelModalVisible(false)}
+        onConfirm={confirmCancelBooking}
+        bookingDetails={booking}
+      />
     </View>
   );
 };
@@ -208,7 +231,6 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   icon: {
-    fontSize: 16,
     marginRight: 8,
     width: 20,
   },

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
 import MultiStepBookingModal from "../components/MultiStepBookingModal";
 import ConfirmationModal from "../components/ConfirmationModal";
@@ -39,7 +40,7 @@ const ServiceDetailScreen = ({ route, navigation }) => {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backButtonText}>←</Text>
+          <Ionicons name="arrow-back" size={24} color="#1a1a1a" />
         </TouchableOpacity>
 
         <View style={styles.content}>
@@ -49,23 +50,39 @@ const ServiceDetailScreen = ({ route, navigation }) => {
               <Text style={styles.cuisine}>{service.cuisine}</Text>
             </View>
             <View style={styles.ratingBadge}>
-              <Text style={styles.ratingText}>⭐ {service.rating}</Text>
+              <Ionicons name="star" size={16} color="#FFB800" />
+              <Text style={styles.ratingText}> {service.rating}</Text>
             </View>
           </View>
 
           <View style={styles.infoCards}>
             <View style={styles.infoCard}>
-              <Text style={styles.infoIcon}>⏱️</Text>
+              <Ionicons
+                name="time-outline"
+                size={24}
+                color="#e74c3c"
+                style={styles.infoIcon}
+              />
               <Text style={styles.infoLabel}>Duration</Text>
               <Text style={styles.infoValue}>{service.duration}</Text>
             </View>
             <View style={styles.infoCard}>
-              <Text style={styles.infoIcon}>💰</Text>
+              <Ionicons
+                name="cash-outline"
+                size={24}
+                color="#e74c3c"
+                style={styles.infoIcon}
+              />
               <Text style={styles.infoLabel}>Price Range</Text>
               <Text style={styles.infoValue}>{service.displayPrice}</Text>
             </View>
             <View style={styles.infoCard}>
-              <Text style={styles.infoIcon}>🕐</Text>
+              <Ionicons
+                name="time-outline"
+                size={24}
+                color="#e74c3c"
+                style={styles.infoIcon}
+              />
               <Text style={styles.infoLabel}>Hours</Text>
               <Text style={styles.infoValue}>{service.operatingHours}</Text>
             </View>
@@ -79,7 +96,12 @@ const ServiceDetailScreen = ({ route, navigation }) => {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Location</Text>
             <View style={styles.locationCard}>
-              <Text style={styles.locationIcon}>📍</Text>
+              <Ionicons
+                name="location-outline"
+                size={20}
+                color="#e74c3c"
+                style={styles.locationIcon}
+              />
               <Text style={styles.locationText}>{service.address}</Text>
             </View>
           </View>
@@ -98,7 +120,8 @@ const ServiceDetailScreen = ({ route, navigation }) => {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Customer Reviews</Text>
             <View style={styles.reviewsHeader}>
-              <Text style={styles.reviewsRating}>⭐ {service.rating}</Text>
+              <Ionicons name="star" size={24} color="#FFB800" />
+              <Text style={styles.reviewsRating}> {service.rating}</Text>
               <Text style={styles.reviewsCount}>
                 Based on {service.totalReviews} reviews
               </Text>
@@ -110,9 +133,11 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                   <Text style={styles.testimonialName}>
                     {testimonial.customerName}
                   </Text>
-                  <Text style={styles.testimonialRating}>
-                    {"⭐".repeat(testimonial.rating)}
-                  </Text>
+                  <View style={styles.starsContainer}>
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Ionicons key={i} name="star" size={14} color="#FFB800" />
+                    ))}
+                  </View>
                 </View>
                 <Text style={styles.testimonialComment}>
                   {testimonial.comment}
@@ -182,10 +207,6 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  backButtonText: {
-    fontSize: 24,
-    color: "#1a1a1a",
-  },
   content: {
     padding: 20,
   },
@@ -209,6 +230,8 @@ const styles = StyleSheet.create({
     color: "#666",
   },
   ratingBadge: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#fff3cd",
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -232,7 +255,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   infoIcon: {
-    fontSize: 24,
     marginBottom: 8,
   },
   infoLabel: {
@@ -268,7 +290,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   locationIcon: {
-    fontSize: 20,
     marginRight: 12,
   },
   locationText: {
@@ -323,8 +344,9 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#1a1a1a",
   },
-  testimonialRating: {
-    fontSize: 14,
+  starsContainer: {
+    flexDirection: "row",
+    gap: 2,
   },
   testimonialComment: {
     fontSize: 14,

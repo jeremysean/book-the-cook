@@ -1,107 +1,308 @@
-# Restaurant Booking Manager
+# Restaurant Booking Manager - React Native Application
 
-A mobile application built with React Native for managing restaurant reservations across multiple dining establishments. This system enables users to browse available restaurants, view detailed information, and make table reservations with zone selection capabilities.
+A modern, cross-platform mobile application built with React Native for managing restaurant table reservations. This application provides a seamless booking experience with visual table selection, menu pre-ordering, and booking management.
 
 ## Features
 
 ### Authentication System
-User registration and login functionality with validation and session management using AsyncStorage for persistent authentication state.
+- User registration with validation
+- Secure login functionality
+- Session management using AsyncStorage
+- Form validation for email and password
 
-### Service Discovery
-Browse through a curated list of restaurants with comprehensive information including cuisine type, pricing, ratings, and customer reviews. Search and filter capabilities allow users to find their preferred dining establishments quickly.
+### Restaurant Service Management
+- Browse available restaurants with detailed information
+- View restaurant details including cuisine type, ratings, and operating hours
+- Search functionality by restaurant name or cuisine type
+- Pull-to-refresh for updated restaurant listings
 
-### Detailed Service Information
-Each restaurant provides extensive details including operating hours, location, available features, customer testimonials, and rating statistics to help users make informed decisions.
+### Advanced Booking System
+- Multi-step booking process with progress indicator
+- Interactive calendar for date selection
+- Flexible time slot selection with compact grid layout
+- Dynamic party size selection
+- Visual table map with scrollable interface
+- Real-time table availability checking
+- Zone-based seating arrangements
+- Pre-order menu functionality with quantity controls
+- Special notes and requests handling
 
-### Reservation Management
-Interactive booking system with date and time selection, party size configuration, and zone preference options including Indoor, Outdoor, Bar Area, and Window Seats. Users can add special notes for dietary restrictions or special occasions.
-
-### Booking History
-Comprehensive view of all reservations with status tracking for Upcoming, Completed, and Cancelled bookings. Visual progress indicators provide clear status representation.
+### Booking Management
+- View all bookings with status filtering
+- Filter by status: All, Upcoming, Completed, Cancelled
+- Visual status indicators with progress bars
+- Booking cancellation functionality
+- Detailed booking information display
 
 ## Technical Architecture
 
 ### State Management
-Context API implementation for global state handling across authentication, booking management, and user session persistence.
+- Context API for global state management
+- AsyncStorage for data persistence
+- Real-time state updates across components
 
 ### Navigation
-Stack Navigator for hierarchical screen flow and Bottom Tab Navigator for primary application sections, providing intuitive navigation patterns.
+- Stack Navigation for detailed views
+- Bottom Tab Navigation for main sections
+- Smooth transitions between screens
 
-### Data Persistence
-AsyncStorage integration for maintaining user credentials and session data across application restarts.
+### UI/UX Design
+- Professional, sleek interface
+- Fully responsive layouts
+- Touch-optimized components
+- Loading states and error handling
+- Confirmation modals for user actions
 
-### Component Structure
-Modular component architecture with reusable ServiceCard, BookingCard, and BookingModal components ensuring maintainable and scalable codebase.
+## Component Structure
 
-## Technology Stack
+### Core Components
 
-**Framework:** React Native with Expo SDK  
-**Navigation:** React Navigation v6 with Stack and Bottom Tab navigators  
-**Storage:** AsyncStorage for local data persistence  
-**UI Components:** React Native Modal for form interactions  
-**Date Handling:** React Native DateTimePicker for calendar integration  
-**Animation:** React Native Reanimated for smooth transitions
+**AppContext**
+- Manages global application state
+- Handles user authentication
+- Manages booking operations
+- Provides data to all components
 
-## Project Structure
+**AppNavigator**
+- Bottom tab navigation setup
+- Stack navigation for services
+- Icon-based navigation tabs
 
+**AuthScreen**
+- Registration and login forms
+- Input validation
+- Toggle between login/register modes
+
+**ServiceListScreen**
+- Restaurant listing with cards
+- Search functionality
+- Pull-to-refresh capability
+
+**ServiceDetailScreen**
+- Detailed restaurant information
+- Customer reviews and ratings
+- Feature highlights
+- Location information
+
+**MyBookingsScreen**
+- Booking list with filtering
+- Status-based organization
+- Empty state handling
+
+### Booking Components
+
+**MultiStepBookingModal**
+- 4-step booking process
+- Date selection with custom calendar
+- Compact time slot grid
+- Party size counter
+- Table map integration
+- Menu pre-ordering
+- Booking summary
+
+**VisualTableMap**
+- Scrollable floor plan
+- Multiple floor support
+- Visual table and chair representation
+- Zone-based color coding
+- Real-time availability display
+- Interactive table selection
+
+**CustomCalendar**
+- Month navigation
+- Date selection with restrictions
+- Visual indicators for today and selected dates
+- Past date disabling
+
+**BookingCard**
+- Comprehensive booking display
+- Status visualization with progress bars
+- Menu order details
+- Cancellation functionality
+
+**ConfirmationModal**
+- Success confirmation
+- Action buttons
+- Animated presentation
+
+## Installation & Setup
+
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+- Expo CLI
+
+### Installation Steps
+
+1. Install dependencies:
+```bash
+npm install
 ```
-restaurant-booking-app/
-├── App.js
-├── src/
-│   ├── navigation/
-│   │   └── AppNavigator.js
-│   ├── screens/
-│   │   ├── AuthScreen.js
-│   │   ├── ServiceListScreen.js
-│   │   ├── ServiceDetailScreen.js
-│   │   └── MyBookingsScreen.js
-│   ├── components/
-│   │   ├── ServiceCard.js
-│   │   ├── BookingModal.js
-│   │   └── BookingCard.js
-│   ├── context/
-│   │   └── AppContext.js
-│   └── data/
-│       └── dummyData.js
+
+2. Start the development server:
+```bash
+npm start
+```
+
+3. Run on specific platform:
+```bash
+npm run android  # For Android
+npm run ios      # For iOS
+npm run web      # For Web
+```
+
+## Dependencies
+
+### Core Dependencies
+- react-native: Cross-platform mobile development
+- expo: Development framework and tools
+- @react-navigation/native: Navigation framework
+- @react-navigation/stack: Stack navigation
+- @react-navigation/bottom-tabs: Tab navigation
+
+### UI & Interaction
+- react-native-modal: Enhanced modal components
+- react-native-gesture-handler: Touch gesture handling
+- react-native-reanimated: Smooth animations
+- react-native-screens: Native screen optimization
+- react-native-safe-area-context: Safe area handling
+
+### Data & Storage
+- @react-native-async-storage/async-storage: Local data persistence
+- @react-native-community/datetimepicker: Date and time selection
+
+## Key Improvements in Latest Version
+
+### Visual Enhancements
+- Replaced emoji icons with text-based icons for consistent rendering
+- Fixed text alignment issues in booking modal
+- Improved label and content spacing
+
+### Table Map Enhancements
+- Replaced dot-style chairs with rectangular chairs for better visibility
+- Chairs are now proportional to table sizes
+- Implemented scrollable map container for large floor plans
+- Added horizontal and vertical scrolling support
+- Fixed table overflow issues with proper container sizing
+
+### Time Selection Optimization
+- Compact grid layout replacing vertical scrolling list
+- Better space utilization
+- Improved visual hierarchy
+- Faster time selection experience
+
+### Responsive Design
+- All components adapt to different screen sizes
+- Proper spacing and padding throughout
+- Touch-friendly interactive elements
+- Optimized for both small and large devices
+
+## Data Structure
+
+### User Object
+```javascript
+{
+  id: number,
+  name: string,
+  email: string
+}
+```
+
+### Booking Object
+```javascript
+{
+  id: number,
+  serviceId: number,
+  serviceName: string,
+  date: string,
+  time: string,
+  partySize: number,
+  zone: string,
+  seatNumber: string,
+  menuOrders: Array,
+  status: string,
+  notes: string,
+  bookingDate: string,
+  image: string
+}
+```
+
+### Service Object
+```javascript
+{
+  id: number,
+  name: string,
+  shortName: string,
+  description: string,
+  duration: string,
+  basePrice: number,
+  displayPrice: string,
+  image: string,
+  rating: number,
+  totalReviews: number,
+  address: string,
+  cuisine: string,
+  operatingHours: string,
+  features: Array,
+  testimonials: Array
+}
 ```
 
 ## Application Flow
 
-1. Users authenticate through registration or login
-2. Browse available restaurants on the main services screen
-3. Select a restaurant to view detailed information
-4. Initiate booking through the reservation modal
-5. Configure reservation parameters including date, time, party size, and zone
-6. Confirm booking to receive reservation details
-7. View and manage all bookings in the My Bookings section
+1. User launches application
+2. Authentication screen displayed (if not logged in)
+3. User registers or logs in
+4. Main screen shows restaurant listings
+5. User searches or browses restaurants
+6. User selects a restaurant for details
+7. User initiates booking process
+8. Multi-step booking:
+   - Step 1: Select date, time, and party size
+   - Step 2: Choose table from visual map
+   - Step 3: Optional menu pre-ordering
+   - Step 4: Review and confirm booking
+9. Booking confirmed with success modal
+10. User can view all bookings in My Bookings tab
+11. User can filter bookings by status
+12. User can cancel upcoming bookings
 
-## Data Models
+## Security Features
 
-### Service Entity
-Restaurant information including name, cuisine type, pricing range, operating hours, location, features, and customer testimonials.
+- Password-based authentication
+- Email validation
+- Session management
+- Secure data storage with AsyncStorage
+- Input sanitization and validation
 
-### Booking Entity
-Reservation details containing service reference, date, time, party size, zone selection, status indicator, special notes, and booking timestamp.
+## Performance Optimizations
 
-### User Entity
-Authentication credentials with name, email, password hash, and account creation timestamp.
+- Lazy loading of components
+- Optimized re-renders with proper state management
+- Efficient list rendering with FlatList
+- Image optimization with proper sizing
+- Minimal prop drilling using Context API
 
-## Validation Rules
+## Future Enhancement Possibilities
 
-Email format validation using standard email regex pattern. Password minimum length requirement of 6 characters. Required field validation for all booking parameters. Date selection restricted to future dates only.
-
-## Status Management
-
-Bookings maintain one of three states: Upcoming for confirmed future reservations, Completed for past dining experiences, and Cancelled for voided reservations.
-
-## Design Principles
-
-Clean and intuitive interface with consistent color scheme and typography. Responsive layout adapting to various screen sizes. Smooth animations enhancing user experience. Clear visual hierarchy for information presentation. Accessibility considerations for inclusive user experience.
-
-## Future Enhancements
-
-Backend API integration with RESTful endpoints. Real-time seat availability with WebSocket connections. Payment gateway integration for deposit handling. Push notification system for booking reminders. Interactive seat map with SVG-based floor plans. Multi-language support for international users. Social features including review submission and favorite restaurants.
+- Real-time booking synchronization
+- Payment gateway integration
+- Push notifications for booking reminders
+- Social media authentication
+- Restaurant rating and review submission
+- Favorite restaurants feature
+- Booking history export
+- Multi-language support
+- Dark mode theme
+- Accessibility improvements
 
 ## License
 
-This project is developed for educational purposes as part of the Hybrid Application Development course at BINUS University.
+This project is developed as an educational assignment for BINUS University - Hybrid Application Development course (COMP6923051).
+
+## Author
+
+Developed for Mid-Term Examination
+Academic Year: 2025/2026
+Course: Hybrid Application Development
+Institution: BINUS University - Semarang Campus

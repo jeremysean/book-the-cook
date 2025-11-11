@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
 import BookingCard from "../components/BookingCard";
 
@@ -85,7 +86,7 @@ const MyBookingsScreen = () => {
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Text style={styles.emptyIcon}>📅</Text>
+      <Ionicons name="calendar-outline" size={64} color="#ddd" />
       <Text style={styles.emptyText}>No bookings found</Text>
       <Text style={styles.emptySubtext}>
         {selectedFilter === "all"
@@ -189,14 +190,11 @@ const styles = StyleSheet.create({
     paddingVertical: 80,
     paddingHorizontal: 40,
   },
-  emptyIcon: {
-    fontSize: 64,
-    marginBottom: 16,
-  },
   emptyText: {
     fontSize: 20,
     fontWeight: "600",
     color: "#1a1a1a",
+    marginTop: 16,
     marginBottom: 8,
   },
   emptySubtext: {

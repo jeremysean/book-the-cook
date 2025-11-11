@@ -50,3 +50,6 @@ ios/
 # Misc
 coverage/
 .idea/
+
+# App
+BookTheCook.aab

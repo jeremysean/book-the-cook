@@ -1,7 +1,6 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Modal } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import Modal from "react-native-modal";
 
 const CancelBookingModal = ({
   visible,
@@ -11,72 +10,89 @@ const CancelBookingModal = ({
 }) => {
   return (
     <Modal
-      isVisible={visible}
-      onBackdropPress={onClose}
-      animationIn="zoomIn"
-      animationOut="zoomOut"
-      backdropOpacity={0.5}
-      useNativeDriver={true}
-      hideModalContentWhileAnimating={true}
+      visible={visible}
+      transparent={true}
+      animationType="fade"
+      onRequestClose={onClose}
     >
-      <View style={styles.container}>
-        <View style={styles.iconContainer}>
-          <Ionicons name="alert-circle-outline" size={64} color="#e74c3c" />
-        </View>
-
-        <Text style={styles.title}>Cancel Booking?</Text>
-        <Text style={styles.message}>
-          Are you sure you want to cancel your reservation?
-        </Text>
-
-        {bookingDetails && (
-          <View style={styles.detailsCard}>
-            <View style={styles.detailRow}>
-              <Ionicons name="restaurant-outline" size={16} color="#666" />
-              <Text style={styles.detailText}>
-                {" "}
-                {bookingDetails.serviceName}
-              </Text>
+      <TouchableOpacity
+        style={styles.backdrop}
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
+          <View style={styles.container}>
+            <View style={styles.iconContainer}>
+              <Ionicons name="alert-circle-outline" size={64} color="#e74c3c" />
             </View>
-            <View style={styles.detailRow}>
-              <Ionicons name="calendar-outline" size={16} color="#666" />
-              <Text style={styles.detailText}>
-                {" "}
-                {bookingDetails.date} at {bookingDetails.time}
-              </Text>
-            </View>
-            <View style={styles.detailRow}>
-              <Ionicons name="people-outline" size={16} color="#666" />
-              <Text style={styles.detailText}>
-                {" "}
-                {bookingDetails.partySize} people
-              </Text>
+
+            <Text style={styles.title}>Cancel Booking?</Text>
+            <Text style={styles.message}>
+              Are you sure you want to cancel your reservation?
+            </Text>
+
+            {bookingDetails && (
+              <View style={styles.detailsCard}>
+                <View style={styles.detailRow}>
+                  <Ionicons name="restaurant-outline" size={16} color="#666" />
+                  <Text style={styles.detailText}>
+                    {" "}
+                    {bookingDetails.serviceName}
+                  </Text>
+                </View>
+                <View style={styles.detailRow}>
+                  <Ionicons name="calendar-outline" size={16} color="#666" />
+                  <Text style={styles.detailText}>
+                    {" "}
+                    {bookingDetails.date} at {bookingDetails.time}
+                  </Text>
+                </View>
+                <View style={styles.detailRow}>
+                  <Ionicons name="people-outline" size={16} color="#666" />
+                  <Text style={styles.detailText}>
+                    {" "}
+                    {bookingDetails.partySize} people
+                  </Text>
+                </View>
+              </View>
+            )}
+
+            <Text style={styles.warningText}>This action cannot be undone</Text>
+
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity style={styles.keepButton} onPress={onClose}>
+                <Text style={styles.keepButtonText}>Keep Booking</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.cancelButton} onPress={onConfirm}>
+                <Text style={styles.cancelButtonText}>Yes, Cancel</Text>
+              </TouchableOpacity>
             </View>
           </View>
-        )}
-
-        <Text style={styles.warningText}>This action cannot be undone</Text>
-
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.keepButton} onPress={onClose}>
-            <Text style={styles.keepButtonText}>Keep Booking</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.cancelButton} onPress={onConfirm}>
-            <Text style={styles.cancelButtonText}>Yes, Cancel</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
   container: {
     backgroundColor: "#fff",
     borderRadius: 20,
     padding: 24,
     alignItems: "center",
+    width: "100%",
+    maxWidth: 400,
   },
   iconContainer: {
     width: 100,

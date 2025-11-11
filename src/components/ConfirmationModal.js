@@ -1,6 +1,5 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import Modal from "react-native-modal";
+import { View, Text, TouchableOpacity, StyleSheet, Modal } from "react-native";
 
 const ConfirmationModal = ({
   visible,
@@ -12,42 +11,67 @@ const ConfirmationModal = ({
 }) => {
   return (
     <Modal
-      isVisible={visible}
-      onBackdropPress={onClose}
-      animationIn="zoomIn"
-      animationOut="zoomOut"
-      backdropOpacity={0.5}
+      visible={visible}
+      transparent={true}
+      animationType="fade"
+      onRequestClose={onClose}
     >
-      <View style={styles.container}>
-        <View style={styles.iconContainer}>
-          <Text style={styles.icon}>✓</Text>
-        </View>
+      <TouchableOpacity
+        style={styles.backdrop}
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={(e) => e.stopPropagation()}
+        >
+          <View style={styles.container}>
+            <View style={styles.iconContainer}>
+              <Text style={styles.icon}>✓</Text>
+            </View>
 
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.message}>{message}</Text>
+            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.message}>{message}</Text>
 
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.secondaryButton} onPress={onClose}>
-            <Text style={styles.secondaryButtonText}>Close</Text>
-          </TouchableOpacity>
+            <View style={styles.buttonContainer}>
+              <TouchableOpacity
+                style={styles.secondaryButton}
+                onPress={onClose}
+              >
+                <Text style={styles.secondaryButtonText}>Close</Text>
+              </TouchableOpacity>
 
-          {onConfirm && (
-            <TouchableOpacity style={styles.primaryButton} onPress={onConfirm}>
-              <Text style={styles.primaryButtonText}>{confirmText}</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-      </View>
+              {onConfirm && (
+                <TouchableOpacity
+                  style={styles.primaryButton}
+                  onPress={onConfirm}
+                >
+                  <Text style={styles.primaryButtonText}>{confirmText}</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 20,
+  },
   container: {
     backgroundColor: "#fff",
     borderRadius: 20,
     padding: 24,
     alignItems: "center",
+    width: "100%",
+    maxWidth: 400,
   },
   iconContainer: {
     width: 80,

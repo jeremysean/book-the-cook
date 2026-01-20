@@ -3,34 +3,70 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 const ServiceCard = ({ service, onPress }) => {
+  // Helper function to safely get numeric value
+  const getNumericValue = (value, defaultValue = 0) => {
+    const num = parseFloat(value);
+    return isNaN(num) ? defaultValue : num;
+  };
+
+  // Safe access to properties
+  const name =
+    service?.short_name || service?.shortName || service?.name || "Restaurant";
+  const cuisine = service?.cuisine || "Cuisine";
+  const rating = getNumericValue(service?.rating, 0);
+  const totalReviews = getNumericValue(
+    service?.total_reviews || service?.totalReviews,
+    0,
+  );
+  const image = service?.image || "";
+  const displayPrice =
+    service?.display_price || service?.displayPrice || "Price not available";
+  const duration = service?.duration || "2 hours";
+
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
-      <Image source={{ uri: service.image }} style={styles.image} />
+    <TouchableOpacity style={styles.card} onPress={onPress}>
+      {image ? (
+        <Image source={{ uri: image }} style={styles.image} />
+      ) : (
+        <View style={[styles.image, styles.placeholderImage]}>
+          <Ionicons name="image-outline" size={40} color="#ccc" />
+        </View>
+      )}
+
       <View style={styles.content}>
-        <Text style={styles.name} numberOfLines={1}>
-          {service.shortName}
-        </Text>
-        <Text style={styles.cuisine}>{service.cuisine}</Text>
-
-        <View style={styles.infoRow}>
-          <View style={styles.ratingContainer}>
+        <View style={styles.header}>
+          <Text style={styles.name} numberOfLines={1}>
+            {name}
+          </Text>
+          <View style={styles.ratingBadge}>
             <Ionicons name="star" size={14} color="#FFB800" />
-            <Text style={styles.rating}> {service.rating}</Text>
-            <Text style={styles.reviews}>({service.totalReviews} reviews)</Text>
+            <Text style={styles.ratingText}>{rating.toFixed(1)}</Text>
           </View>
         </View>
 
-        <View style={styles.detailsRow}>
-          <View style={styles.durationContainer}>
-            <Ionicons name="time-outline" size={14} color="#666" />
-            <Text style={styles.duration}> {service.duration}</Text>
+        <Text style={styles.cuisine} numberOfLines={1}>
+          {cuisine}
+        </Text>
+
+        <View style={styles.footer}>
+          <View style={styles.infoItem}>
+            <Ionicons name="time-outline" size={16} color="#666" />
+            <Text style={styles.infoText}>{duration}</Text>
           </View>
-          <Text style={styles.price}>{service.displayPrice}</Text>
+          <View style={styles.infoItem}>
+            <Ionicons name="cash-outline" size={16} color="#666" />
+            <Text style={styles.infoText}>{displayPrice}</Text>
+          </View>
         </View>
 
-        <TouchableOpacity style={styles.bookButton} onPress={onPress}>
-          <Text style={styles.bookButtonText}>Book Now</Text>
-        </TouchableOpacity>
+        <View style={styles.reviewsRow}>
+          <Ionicons name="people-outline" size={14} color="#999" />
+          <Text style={styles.reviewsText}>
+            {totalReviews > 0
+              ? `${totalReviews} review${totalReviews !== 1 ? "s" : ""}`
+              : "No reviews"}
+          </Text>
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -39,14 +75,13 @@ const ServiceCard = ({ service, onPress }) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "#fff",
-    borderRadius: 16,
-    marginHorizontal: 16,
-    marginVertical: 8,
+    borderRadius: 12,
+    marginBottom: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowRadius: 4,
+    elevation: 3,
     overflow: "hidden",
   },
   image: {
@@ -54,71 +89,67 @@ const styles = StyleSheet.create({
     height: 200,
     backgroundColor: "#f0f0f0",
   },
+  placeholderImage: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
   content: {
     padding: 16,
   },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
+  },
   name: {
-    fontSize: 20,
+    flex: 1,
+    fontSize: 18,
     fontWeight: "700",
     color: "#1a1a1a",
-    marginBottom: 4,
+    marginRight: 8,
+  },
+  ratingBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff3cd",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    gap: 4,
+  },
+  ratingText: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#1a1a1a",
   },
   cuisine: {
     fontSize: 14,
     color: "#666",
     marginBottom: 12,
   },
-  infoRow: {
+  footer: {
+    flexDirection: "row",
+    gap: 16,
+    marginBottom: 8,
+  },
+  infoItem: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 12,
+    gap: 6,
   },
-  ratingContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  rating: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: "#1a1a1a",
-    marginRight: 4,
-  },
-  reviews: {
-    fontSize: 12,
-    color: "#999",
-  },
-  detailsRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 16,
-    paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
-  },
-  durationContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  duration: {
-    fontSize: 14,
+  infoText: {
+    fontSize: 13,
     color: "#666",
   },
-  price: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#e74c3c",
-  },
-  bookButton: {
-    backgroundColor: "#e74c3c",
-    paddingVertical: 12,
-    borderRadius: 8,
+  reviewsRow: {
+    flexDirection: "row",
     alignItems: "center",
+    gap: 4,
   },
-  bookButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
+  reviewsText: {
+    fontSize: 12,
+    color: "#999",
   },
 });
 

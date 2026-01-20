@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,28 +7,53 @@ import {
   TouchableOpacity,
   TextInput,
   RefreshControl,
+  ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
-import { services } from "../data/dummyData";
 import ServiceCard from "../components/ServiceCard";
 
 const ServiceListScreen = ({ navigation }) => {
-  const { user, logout } = useApp();
+  const { user, services, logout, fetchServices } = useApp();
   const [searchQuery, setSearchQuery] = useState("");
   const [refreshing, setRefreshing] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const filteredServices = services.filter(
-    (service) =>
-      service.shortName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      service.cuisine.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  useEffect(() => {
+    loadServices();
+  }, []);
 
-  const onRefresh = () => {
+  const loadServices = async () => {
+    try {
+      setLoading(true);
+      await fetchServices(searchQuery);
+    } catch (error) {
+      console.error("Error loading services:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onRefresh = async () => {
     setRefreshing(true);
-    setTimeout(() => {
+    try {
+      await fetchServices(searchQuery);
+    } catch (error) {
+      console.error("Error refreshing services:", error);
+    } finally {
       setRefreshing(false);
-    }, 1000);
+    }
+  };
+
+  const handleSearch = async () => {
+    try {
+      setLoading(true);
+      await fetchServices(searchQuery);
+    } catch (error) {
+      console.error("Error searching services:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleServicePress = (service) => {
@@ -60,12 +85,18 @@ const ServiceListScreen = ({ navigation }) => {
           placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
+          onSubmitEditing={handleSearch}
           autoCorrect={false}
           autoCapitalize="none"
           returnKeyType="search"
         />
         {searchQuery.length > 0 && (
-          <TouchableOpacity onPress={() => setSearchQuery("")}>
+          <TouchableOpacity
+            onPress={() => {
+              setSearchQuery("");
+              fetchServices("");
+            }}
+          >
             <Ionicons name="close-circle" size={20} color="#999" />
           </TouchableOpacity>
         )}
@@ -77,22 +108,38 @@ const ServiceListScreen = ({ navigation }) => {
     </View>
   );
 
-  const renderEmpty = () => (
-    <View style={styles.emptyContainer}>
-      <Ionicons name="restaurant-outline" size={64} color="#ddd" />
-      <Text style={styles.emptyText}>No restaurants found</Text>
-      <Text style={styles.emptySubtext}>Try adjusting your search</Text>
-    </View>
-  );
+  const renderEmpty = () => {
+    if (loading) {
+      return (
+        <View style={styles.emptyContainer}>
+          <ActivityIndicator size="large" color="#e74c3c" />
+          <Text style={styles.emptyText}>Loading restaurants...</Text>
+        </View>
+      );
+    }
+
+    return (
+      <View style={styles.emptyContainer}>
+        <Ionicons name="restaurant-outline" size={64} color="#ddd" />
+        <Text style={styles.emptyText}>No restaurants found</Text>
+        <Text style={styles.emptySubtext}>Try adjusting your search</Text>
+      </View>
+    );
+  };
 
   return (
     <View style={styles.container}>
       <FlatList
-        data={filteredServices}
+        data={services}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <ServiceCard
-            service={item}
+            service={{
+              ...item,
+              shortName: item.short_name,
+              displayPrice: item.display_price,
+              totalReviews: item.total_reviews,
+            }}
             onPress={() => handleServicePress(item)}
           />
         )}
@@ -101,7 +148,11 @@ const ServiceListScreen = ({ navigation }) => {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#e74c3c"
+          />
         }
       />
     </View>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
+  ActivityIndicator,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useApp } from "../context/AppContext";
@@ -13,17 +14,42 @@ import MultiStepBookingModal from "../components/MultiStepBookingModal";
 import ConfirmationModal from "../components/ConfirmationModal";
 
 const ServiceDetailScreen = ({ route, navigation }) => {
-  const { service } = route.params;
-  const { addBooking } = useApp();
+  const { service: initialService } = route.params;
+  const { addBooking, getServiceById } = useApp();
+  const [service, setService] = useState(initialService);
+  const [loading, setLoading] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
   const [bookingDetails, setBookingDetails] = useState(null);
 
-  const handleBooking = (bookingData) => {
-    const newBooking = addBooking(bookingData);
-    setModalVisible(false);
-    setBookingDetails(bookingData);
-    setConfirmModalVisible(true);
+  // Load full service details when screen opens
+  useEffect(() => {
+    loadServiceDetails();
+  }, []);
+
+  const loadServiceDetails = async () => {
+    try {
+      setLoading(true);
+      const fullService = await getServiceById(initialService.id);
+      setService(fullService);
+    } catch (error) {
+      console.error("Error loading service details:", error);
+      // Keep using initial service if fetch fails
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleBooking = async (bookingData) => {
+    try {
+      const newBooking = await addBooking(bookingData);
+      setModalVisible(false);
+      setBookingDetails(bookingData);
+      setConfirmModalVisible(true);
+    } catch (error) {
+      console.error("Error creating booking:", error);
+      alert("Failed to create booking. Please try again.");
+    }
   };
 
   const handleViewBookings = () => {
@@ -31,10 +57,55 @@ const ServiceDetailScreen = ({ route, navigation }) => {
     navigation.navigate("My Bookings");
   };
 
+  // Helper function to safely get numeric value
+  const getNumericValue = (value, defaultValue = 0) => {
+    const num = parseFloat(value);
+    return isNaN(num) ? defaultValue : num;
+  };
+
+  // Safe access to nested properties with defaults
+  const serviceName =
+    service?.short_name || service?.shortName || service?.name || "Restaurant";
+  const cuisine = service?.cuisine || "Cuisine";
+  const rating = getNumericValue(service?.rating, 0);
+  const image = service?.image || "";
+  const description = service?.description || "No description available";
+  const duration = service?.duration || "2 hours";
+  const displayPrice =
+    service?.display_price || service?.displayPrice || "Price not available";
+  const address = service?.address || "Address not available";
+  const operatingHours =
+    service?.operating_hours ||
+    service?.operatingHours ||
+    "Hours not available";
+  const totalReviews = getNumericValue(
+    service?.total_reviews || service?.totalReviews,
+    0,
+  );
+  const features = Array.isArray(service?.features) ? service.features : [];
+  const testimonials = Array.isArray(service?.testimonials)
+    ? service.testimonials
+    : [];
+
+  if (loading && !service) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#e74c3c" />
+        <Text style={styles.loadingText}>Loading...</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <Image source={{ uri: service.image }} style={styles.heroImage} />
+        {image ? (
+          <Image source={{ uri: image }} style={styles.heroImage} />
+        ) : (
+          <View style={[styles.heroImage, styles.placeholderImage]}>
+            <Ionicons name="image-outline" size={64} color="#ccc" />
+          </View>
+        )}
 
         <TouchableOpacity
           style={styles.backButton}
@@ -46,12 +117,12 @@ const ServiceDetailScreen = ({ route, navigation }) => {
         <View style={styles.content}>
           <View style={styles.header}>
             <View style={styles.headerLeft}>
-              <Text style={styles.name}>{service.shortName}</Text>
-              <Text style={styles.cuisine}>{service.cuisine}</Text>
+              <Text style={styles.name}>{serviceName}</Text>
+              <Text style={styles.cuisine}>{cuisine}</Text>
             </View>
             <View style={styles.ratingBadge}>
               <Ionicons name="star" size={16} color="#FFB800" />
-              <Text style={styles.ratingText}> {service.rating}</Text>
+              <Text style={styles.ratingText}> {rating.toFixed(1)}</Text>
             </View>
           </View>
 
@@ -64,7 +135,7 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                 style={styles.infoIcon}
               />
               <Text style={styles.infoLabel}>Duration</Text>
-              <Text style={styles.infoValue}>{service.duration}</Text>
+              <Text style={styles.infoValue}>{duration}</Text>
             </View>
             <View style={styles.infoCard}>
               <Ionicons
@@ -74,7 +145,7 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                 style={styles.infoIcon}
               />
               <Text style={styles.infoLabel}>Price Range</Text>
-              <Text style={styles.infoValue}>{service.displayPrice}</Text>
+              <Text style={styles.infoValue}>{displayPrice}</Text>
             </View>
             <View style={styles.infoCard}>
               <Ionicons
@@ -84,13 +155,13 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                 style={styles.infoIcon}
               />
               <Text style={styles.infoLabel}>Hours</Text>
-              <Text style={styles.infoValue}>{service.operatingHours}</Text>
+              <Text style={styles.infoValue}>{operatingHours}</Text>
             </View>
           </View>
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>About</Text>
-            <Text style={styles.description}>{service.description}</Text>
+            <Text style={styles.description}>{description}</Text>
           </View>
 
           <View style={styles.section}>
@@ -102,49 +173,84 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                 color="#e74c3c"
                 style={styles.locationIcon}
               />
-              <Text style={styles.locationText}>{service.address}</Text>
+              <Text style={styles.locationText}>{address}</Text>
             </View>
           </View>
 
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Features</Text>
-            <View style={styles.featuresContainer}>
-              {service.features.map((feature, index) => (
-                <View key={index} style={styles.featureTag}>
-                  <Text style={styles.featureText}>{feature}</Text>
-                </View>
-              ))}
+          {features.length > 0 && (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Features</Text>
+              <View style={styles.featuresContainer}>
+                {features.map((feature, index) => (
+                  <View key={index} style={styles.featureTag}>
+                    <Text style={styles.featureText}>{feature}</Text>
+                  </View>
+                ))}
+              </View>
             </View>
-          </View>
+          )}
 
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Customer Reviews</Text>
             <View style={styles.reviewsHeader}>
               <Ionicons name="star" size={24} color="#FFB800" />
-              <Text style={styles.reviewsRating}> {service.rating}</Text>
+              <Text style={styles.reviewsRating}> {rating.toFixed(1)}</Text>
               <Text style={styles.reviewsCount}>
-                Based on {service.totalReviews} reviews
+                {totalReviews > 0
+                  ? `Based on ${totalReviews} review${totalReviews !== 1 ? "s" : ""}`
+                  : "No reviews yet"}
               </Text>
             </View>
 
-            {service.testimonials.map((testimonial) => (
-              <View key={testimonial.id} style={styles.testimonialCard}>
-                <View style={styles.testimonialHeader}>
-                  <Text style={styles.testimonialName}>
-                    {testimonial.customerName}
-                  </Text>
-                  <View style={styles.starsContainer}>
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Ionicons key={i} name="star" size={14} color="#FFB800" />
-                    ))}
+            {testimonials.length > 0 ? (
+              testimonials.map((testimonial, index) => {
+                const testimonialRating = getNumericValue(
+                  testimonial?.rating,
+                  5,
+                );
+                return (
+                  <View
+                    key={testimonial.id || index}
+                    style={styles.testimonialCard}
+                  >
+                    <View style={styles.testimonialHeader}>
+                      <Text style={styles.testimonialName}>
+                        {testimonial.customer_name ||
+                          testimonial.customerName ||
+                          "Anonymous"}
+                      </Text>
+                      <View style={styles.starsContainer}>
+                        {[...Array(Math.round(testimonialRating))].map(
+                          (_, i) => (
+                            <Ionicons
+                              key={i}
+                              name="star"
+                              size={14}
+                              color="#FFB800"
+                            />
+                          ),
+                        )}
+                      </View>
+                    </View>
+                    <Text style={styles.testimonialComment}>
+                      {testimonial.comment || "No comment"}
+                    </Text>
+                    <Text style={styles.testimonialDate}>
+                      {testimonial.review_date ||
+                        testimonial.reviewDate ||
+                        testimonial.date ||
+                        ""}
+                    </Text>
                   </View>
-                </View>
-                <Text style={styles.testimonialComment}>
-                  {testimonial.comment}
+                );
+              })
+            ) : (
+              <View style={styles.noReviewsContainer}>
+                <Text style={styles.noReviewsText}>
+                  No reviews yet. Be the first to review!
                 </Text>
-                <Text style={styles.testimonialDate}>{testimonial.date}</Text>
               </View>
-            ))}
+            )}
           </View>
         </View>
       </ScrollView>
@@ -171,7 +277,7 @@ const ServiceDetailScreen = ({ route, navigation }) => {
         title="Booking Confirmed!"
         message={
           bookingDetails
-            ? `Your reservation at ${service.shortName} has been confirmed for ${bookingDetails.date} at ${bookingDetails.time}.`
+            ? `Your reservation at ${serviceName} has been confirmed for ${bookingDetails.date} at ${bookingDetails.time}.`
             : ""
         }
         onConfirm={handleViewBookings}
@@ -186,10 +292,25 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
   },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#fff",
+  },
+  loadingText: {
+    marginTop: 16,
+    fontSize: 16,
+    color: "#666",
+  },
   heroImage: {
     width: "100%",
     height: 300,
     backgroundColor: "#f0f0f0",
+  },
+  placeholderImage: {
+    justifyContent: "center",
+    alignItems: "center",
   },
   backButton: {
     position: "absolute",
@@ -356,6 +477,14 @@ const styles = StyleSheet.create({
   },
   testimonialDate: {
     fontSize: 12,
+    color: "#999",
+  },
+  noReviewsContainer: {
+    padding: 20,
+    alignItems: "center",
+  },
+  noReviewsText: {
+    fontSize: 14,
     color: "#999",
   },
   footer: {

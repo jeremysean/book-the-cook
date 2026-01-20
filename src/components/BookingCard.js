@@ -1,190 +1,132 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  Modal,
-} from "react-native";
+import React from "react";
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useApp } from "../context/AppContext";
-import CancelBookingModal from "./CancelBookingModal";
 
-const BookingCard = ({ booking }) => {
-  const { cancelBooking } = useApp();
-  const [cancelModalVisible, setCancelModalVisible] = useState(false);
+const BookingCard = ({ booking, onCancel, onDelete }) => {
+  // Safe access to properties with fallbacks
+  const serviceName =
+    booking?.service_name || booking?.serviceName || "Restaurant";
+  const bookingDate =
+    booking?.booking_date || booking?.bookingDate || booking?.date || "";
+  const bookingTime =
+    booking?.booking_time || booking?.bookingTime || booking?.time || "";
+  const partySize = booking?.party_size || booking?.partySize || 1;
+  const status = booking?.status || "upcoming";
 
-  const handleCancelBooking = () => {
-    setCancelModalVisible(true);
+  const handleCancel = () => {
+    Alert.alert(
+      "Cancel Booking",
+      `Are you sure you want to cancel your booking at ${serviceName}?`,
+      [
+        { text: "No", style: "cancel" },
+        {
+          text: "Yes, Cancel",
+          style: "destructive",
+          onPress: () => onCancel(booking.id),
+        },
+      ],
+    );
   };
 
-  const confirmCancelBooking = () => {
-    cancelBooking(booking.id);
-    setCancelModalVisible(false);
+  const handleDelete = () => {
+    Alert.alert(
+      "Delete Booking",
+      "Are you sure you want to delete this booking? This action cannot be undone.",
+      [
+        { text: "No", style: "cancel" },
+        {
+          text: "Yes, Delete",
+          style: "destructive",
+          onPress: () => onDelete(booking.id),
+        },
+      ],
+    );
   };
 
-  const getStatusColor = (status) => {
+  const getStatusColor = () => {
     switch (status) {
       case "upcoming":
-        return "#27ae60";
+        return "#4CAF50";
       case "completed":
-        return "#95a5a6";
+        return "#2196F3";
       case "cancelled":
-        return "#e74c3c";
+        return "#f44336";
       default:
-        return "#95a5a6";
+        return "#999";
     }
   };
 
-  const getStatusText = (status) => {
-    return status.charAt(0).toUpperCase() + status.slice(1);
-  };
-
-  const getProgressWidth = (status) => {
+  const getStatusIcon = () => {
     switch (status) {
       case "upcoming":
-        return "33%";
+        return "time-outline";
       case "completed":
-        return "100%";
+        return "checkmark-circle-outline";
       case "cancelled":
-        return "100%";
+        return "close-circle-outline";
       default:
-        return "0%";
+        return "information-circle-outline";
     }
   };
 
   return (
     <View style={styles.card}>
-      <Image source={{ uri: booking.image }} style={styles.image} />
-
-      <View style={styles.content}>
-        <View style={styles.header}>
-          <Text style={styles.serviceName} numberOfLines={1}>
-            {booking.serviceName}
+      <View style={styles.header}>
+        <View style={styles.headerLeft}>
+          <Text style={styles.restaurantName} numberOfLines={1}>
+            {serviceName}
           </Text>
           <View
-            style={[
-              styles.statusBadge,
-              { backgroundColor: getStatusColor(booking.status) + "20" },
-            ]}
+            style={[styles.statusBadge, { backgroundColor: getStatusColor() }]}
           >
-            <Text
-              style={[
-                styles.statusText,
-                { color: getStatusColor(booking.status) },
-              ]}
-            >
-              {getStatusText(booking.status)}
+            <Ionicons
+              name={getStatusIcon()}
+              size={14}
+              color="#fff"
+              style={styles.statusIcon}
+            />
+            <Text style={styles.statusText}>
+              {status.charAt(0).toUpperCase() + status.slice(1)}
             </Text>
           </View>
         </View>
-
-        <View style={styles.detailRow}>
-          <Ionicons
-            name="calendar-outline"
-            size={16}
-            color="#e74c3c"
-            style={styles.icon}
-          />
-          <Text style={styles.detailText}>{booking.date}</Text>
-        </View>
-
-        <View style={styles.detailRow}>
-          <Ionicons
-            name="time-outline"
-            size={16}
-            color="#e74c3c"
-            style={styles.icon}
-          />
-          <Text style={styles.detailText}>{booking.time}</Text>
-        </View>
-
-        <View style={styles.detailRow}>
-          <Ionicons
-            name="people-outline"
-            size={16}
-            color="#e74c3c"
-            style={styles.icon}
-          />
-          <Text style={styles.detailText}>{booking.partySize} people</Text>
-        </View>
-
-        <View style={styles.detailRow}>
-          <Ionicons
-            name="location-outline"
-            size={16}
-            color="#e74c3c"
-            style={styles.icon}
-          />
-          <Text style={styles.detailText}>{booking.zone}</Text>
-        </View>
-
-        {booking.seatNumber && (
-          <View style={styles.detailRow}>
-            <Ionicons
-              name="restaurant-outline"
-              size={16}
-              color="#e74c3c"
-              style={styles.icon}
-            />
-            <Text style={styles.detailText}>Table {booking.seatNumber}</Text>
-          </View>
-        )}
-
-        {booking.menuOrders && booking.menuOrders.length > 0 && (
-          <View style={styles.menuOrdersContainer}>
-            <Text style={styles.menuOrdersLabel}>Pre-ordered Menu:</Text>
-            {booking.menuOrders.map((order, index) => (
-              <Text key={index} style={styles.menuOrderText}>
-                • {order.name} x{order.quantity}
-              </Text>
-            ))}
-          </View>
-        )}
-
-        {booking.notes && (
-          <View style={styles.notesContainer}>
-            <Text style={styles.notesLabel}>Notes:</Text>
-            <Text style={styles.notesText}>{booking.notes}</Text>
-          </View>
-        )}
-
-        <View style={styles.progressContainer}>
-          <View style={styles.progressBackground}>
-            <View
-              style={[
-                styles.progressBar,
-                {
-                  width: getProgressWidth(booking.status),
-                  backgroundColor: getStatusColor(booking.status),
-                },
-              ]}
-            />
-          </View>
-          <Text style={styles.progressLabel}>
-            {booking.status === "upcoming" && "Reservation Confirmed"}
-            {booking.status === "completed" && "Completed"}
-            {booking.status === "cancelled" && "Cancelled"}
-          </Text>
-        </View>
-
-        {booking.status === "upcoming" && (
-          <TouchableOpacity
-            style={styles.cancelButton}
-            onPress={handleCancelBooking}
-          >
-            <Text style={styles.cancelButtonText}>Cancel Booking</Text>
-          </TouchableOpacity>
-        )}
       </View>
 
-      <CancelBookingModal
-        visible={cancelModalVisible}
-        onClose={() => setCancelModalVisible(false)}
-        onConfirm={confirmCancelBooking}
-        bookingDetails={booking}
-      />
+      <View style={styles.divider} />
+
+      <View style={styles.details}>
+        <View style={styles.detailRow}>
+          <Ionicons name="calendar-outline" size={18} color="#666" />
+          <Text style={styles.detailText}>{bookingDate}</Text>
+        </View>
+        <View style={styles.detailRow}>
+          <Ionicons name="time-outline" size={18} color="#666" />
+          <Text style={styles.detailText}>{bookingTime}</Text>
+        </View>
+        <View style={styles.detailRow}>
+          <Ionicons name="people-outline" size={18} color="#666" />
+          <Text style={styles.detailText}>
+            {partySize} {partySize === 1 ? "person" : "people"}
+          </Text>
+        </View>
+      </View>
+
+      {status === "upcoming" && (
+        <View style={styles.actions}>
+          <TouchableOpacity style={styles.cancelButton} onPress={handleCancel}>
+            <Text style={styles.cancelButtonText}>Cancel Booking</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {(status === "cancelled" || status === "completed") && (
+        <View style={styles.actions}>
+          <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+            <Ionicons name="trash-outline" size={16} color="#f44336" />
+            <Text style={styles.deleteButtonText}>Delete</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };
@@ -192,125 +134,91 @@ const BookingCard = ({ booking }) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "#fff",
-    borderRadius: 16,
-    marginHorizontal: 16,
-    marginVertical: 8,
+    borderRadius: 12,
+    marginBottom: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowRadius: 4,
+    elevation: 3,
     overflow: "hidden",
   },
-  image: {
-    width: "100%",
-    height: 140,
-    backgroundColor: "#f0f0f0",
-  },
-  content: {
-    padding: 16,
-  },
   header: {
+    padding: 16,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 16,
   },
-  serviceName: {
+  headerLeft: {
+    flex: 1,
+  },
+  restaurantName: {
     fontSize: 18,
     fontWeight: "700",
     color: "#1a1a1a",
-    flex: 1,
-    marginRight: 8,
+    marginBottom: 8,
   },
   statusBadge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderRadius: 12,
   },
+  statusIcon: {
+    marginRight: 4,
+  },
   statusText: {
+    color: "#fff",
     fontSize: 12,
     fontWeight: "600",
+  },
+  divider: {
+    height: 1,
+    backgroundColor: "#f0f0f0",
+  },
+  details: {
+    padding: 16,
+    gap: 12,
   },
   detailRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 8,
-  },
-  icon: {
-    marginRight: 8,
-    width: 20,
+    gap: 12,
   },
   detailText: {
-    fontSize: 14,
-    color: "#666",
-  },
-  notesContainer: {
-    marginTop: 8,
-    padding: 12,
-    backgroundColor: "#f8f9fa",
-    borderRadius: 8,
-  },
-  notesLabel: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#666",
-    marginBottom: 4,
-  },
-  notesText: {
-    fontSize: 14,
+    fontSize: 15,
     color: "#1a1a1a",
-    lineHeight: 20,
   },
-  progressContainer: {
-    marginTop: 16,
-  },
-  progressBackground: {
-    height: 6,
-    backgroundColor: "#f0f0f0",
-    borderRadius: 3,
-    overflow: "hidden",
-  },
-  progressBar: {
-    height: "100%",
-    borderRadius: 3,
-  },
-  progressLabel: {
-    fontSize: 12,
-    color: "#666",
-    marginTop: 6,
-    textAlign: "center",
-  },
-  menuOrdersContainer: {
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: "#f0f7ff",
-    borderRadius: 8,
-  },
-  menuOrdersLabel: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: "#0066cc",
-    marginBottom: 6,
-  },
-  menuOrderText: {
-    fontSize: 13,
-    color: "#1a1a1a",
-    marginBottom: 3,
+  actions: {
+    padding: 16,
+    paddingTop: 0,
   },
   cancelButton: {
-    marginTop: 12,
-    paddingVertical: 12,
     backgroundColor: "#fff",
-    borderRadius: 8,
     borderWidth: 1,
     borderColor: "#e74c3c",
+    paddingVertical: 12,
+    borderRadius: 8,
     alignItems: "center",
   },
   cancelButtonText: {
-    fontSize: 14,
-    fontWeight: "600",
     color: "#e74c3c",
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  deleteButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 12,
+  },
+  deleteButtonText: {
+    color: "#f44336",
+    fontSize: 15,
+    fontWeight: "500",
   },
 });
 

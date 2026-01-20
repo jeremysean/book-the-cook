@@ -20,7 +20,7 @@ pool.getConnection((err, connection) => {
     console.error("Error connecting to MySQL database:", err);
     return;
   }
-  console.log("✅ Successfully connected to MySQL database");
+  console.log("Successfully connected to MySQL database");
   connection.release();
 });
 

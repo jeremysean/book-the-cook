@@ -1,8 +1,6 @@
--- Create Database
 CREATE DATABASE IF NOT EXISTS restaurant_booking;
 USE restaurant_booking;
 
--- Users Table
 CREATE TABLE IF NOT EXISTS users (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) NOT NULL,
@@ -12,7 +10,6 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Services/Restaurants Table
 CREATE TABLE IF NOT EXISTS services (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) NOT NULL,
@@ -32,7 +29,6 @@ CREATE TABLE IF NOT EXISTS services (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Bookings Table
 CREATE TABLE IF NOT EXISTS bookings (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
@@ -51,7 +47,6 @@ CREATE TABLE IF NOT EXISTS bookings (
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
 
--- Testimonials Table (for service reviews)
 CREATE TABLE IF NOT EXISTS testimonials (
     id INT PRIMARY KEY AUTO_INCREMENT,
     service_id INT NOT NULL,
@@ -63,7 +58,6 @@ CREATE TABLE IF NOT EXISTS testimonials (
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
 
--- Insert Sample Services
 INSERT INTO services (name, short_name, description, cuisine, image, duration, base_price, display_price, rating, total_reviews, address, operating_hours, features) VALUES
 ('Akira Back Jakarta - Table Reservation', 'Akira Back Jakarta', 'Experience exceptional Japanese Fusion dining at Akira Back Jakarta. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'Japanese Fusion', 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800', '2 hours', 500000, 'Rp 500.000', 4.8, 324, 'SCBD, South Jakarta', '11:00 - 23:00', '["Air Conditioned", "Free WiFi", "Parking Available", "Wheelchair Accessible", "Outdoor Seating"]'),
 ('Union Brasserie - Table Reservation', 'Union Brasserie', 'Experience exceptional French dining at Union Brasserie. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'French', 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800', '2 hours', 300000, 'Rp 300.000', 4.7, 267, 'Plaza Indonesia, Central Jakarta', '10:00 - 22:00', '["Air Conditioned", "Free WiFi", "Parking Available", "Live Music"]'),
@@ -72,7 +66,6 @@ INSERT INTO services (name, short_name, description, cuisine, image, duration, b
 ('Cork & Screw - Table Reservation', 'Cork & Screw', 'Experience exceptional Wine Bar & Grill dining at Cork & Screw. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'Wine Bar & Grill', 'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800', '2 hours', 250000, 'Rp 250.000', 4.5, 156, 'Senopati, South Jakarta', '17:00 - 01:00', '["Air Conditioned", "Free WiFi", "Parking Available"]'),
 ('The Garden - Table Reservation', 'The Garden', 'Experience exceptional International dining at The Garden. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'International', 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800', '2 hours', 150000, 'Rp 150.000', 4.4, 203, 'Kemang, South Jakarta', '09:00 - 22:00', '["Air Conditioned", "Free WiFi", "Outdoor Seating", "Wheelchair Accessible"]');
 
--- Insert Sample Testimonials
 INSERT INTO testimonials (service_id, customer_name, rating, comment, review_date) VALUES
 (1, 'Sarah Johnson', 5, 'Absolutely wonderful experience! The ambiance is perfect and the food is exceptional.', '2024-10-15'),
 (1, 'Michael Chen', 5, 'Best dining experience in Jakarta. Highly recommended for special occasions.', '2024-10-20'),

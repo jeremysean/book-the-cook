@@ -1,5 +1,4 @@
 // Validation middleware for different endpoints
-
 const validateRegistration = (req, res, next) => {
   const { name, email, password } = req.body;
 

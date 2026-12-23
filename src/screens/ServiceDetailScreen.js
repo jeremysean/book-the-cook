@@ -22,7 +22,6 @@ const ServiceDetailScreen = ({ route, navigation }) => {
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
   const [bookingDetails, setBookingDetails] = useState(null);
 
-  // Load full service details when screen opens
   useEffect(() => {
     loadServiceDetails();
   }, []);
@@ -34,7 +33,6 @@ const ServiceDetailScreen = ({ route, navigation }) => {
       setService(fullService);
     } catch (error) {
       console.error("Error loading service details:", error);
-      // Keep using initial service if fetch fails
     } finally {
       setLoading(false);
     }
@@ -57,13 +55,21 @@ const ServiceDetailScreen = ({ route, navigation }) => {
     navigation.navigate("My Bookings");
   };
 
-  // Helper function to safely get numeric value
   const getNumericValue = (value, defaultValue = 0) => {
     const num = parseFloat(value);
     return isNaN(num) ? defaultValue : num;
   };
 
-  // Safe access to nested properties with defaults
+  const formatDate = (dateString) => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
   const serviceName =
     service?.short_name || service?.shortName || service?.name || "Restaurant";
   const cuisine = service?.cuisine || "Cuisine";
@@ -86,6 +92,30 @@ const ServiceDetailScreen = ({ route, navigation }) => {
   const testimonials = Array.isArray(service?.testimonials)
     ? service.testimonials
     : [];
+
+  const getFeatureIcon = (feature) => {
+    const featureLower = feature.toLowerCase();
+    if (featureLower.includes("wifi") || featureLower.includes("internet"))
+      return "wifi";
+    if (featureLower.includes("parking") || featureLower.includes("park"))
+      return "car";
+    if (featureLower.includes("music") || featureLower.includes("live"))
+      return "musical-notes";
+    if (featureLower.includes("outdoor") || featureLower.includes("garden"))
+      return "leaf";
+    if (featureLower.includes("ac") || featureLower.includes("air"))
+      return "snow";
+    if (featureLower.includes("card") || featureLower.includes("payment"))
+      return "card";
+    if (
+      featureLower.includes("reservation") ||
+      featureLower.includes("booking")
+    )
+      return "calendar";
+    if (featureLower.includes("kid") || featureLower.includes("child"))
+      return "people";
+    return "checkmark-circle";
+  };
 
   if (loading && !service) {
     return (
@@ -149,7 +179,7 @@ const ServiceDetailScreen = ({ route, navigation }) => {
             </View>
             <View style={styles.infoCard}>
               <Ionicons
-                name="time-outline"
+                name="calendar-outline"
                 size={24}
                 color="#e74c3c"
                 style={styles.infoIcon}
@@ -179,10 +209,16 @@ const ServiceDetailScreen = ({ route, navigation }) => {
 
           {features.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Features</Text>
+              <Text style={styles.sectionTitle}>Features & Amenities</Text>
               <View style={styles.featuresContainer}>
                 {features.map((feature, index) => (
                   <View key={index} style={styles.featureTag}>
+                    <Ionicons
+                      name={getFeatureIcon(feature)}
+                      size={16}
+                      color="#0066cc"
+                      style={styles.featureIcon}
+                    />
                     <Text style={styles.featureText}>{feature}</Text>
                   </View>
                 ))}
@@ -236,10 +272,11 @@ const ServiceDetailScreen = ({ route, navigation }) => {
                       {testimonial.comment || "No comment"}
                     </Text>
                     <Text style={styles.testimonialDate}>
-                      {testimonial.review_date ||
-                        testimonial.reviewDate ||
-                        testimonial.date ||
-                        ""}
+                      {formatDate(
+                        testimonial.review_date ||
+                          testimonial.reviewDate ||
+                          testimonial.date,
+                      )}
                     </Text>
                   </View>
                 );
@@ -421,13 +458,19 @@ const styles = StyleSheet.create({
   featuresContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8,
+    gap: 12,
   },
   featureTag: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#e7f5ff",
     paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingVertical: 10,
     borderRadius: 8,
+    gap: 6,
+  },
+  featureIcon: {
+    marginRight: 2,
   },
   featureText: {
     fontSize: 13,

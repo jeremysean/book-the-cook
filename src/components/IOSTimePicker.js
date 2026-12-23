@@ -1,16 +1,10 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-} from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 const IOSTimePicker = ({ selectedTime, onTimeSelect }) => {
   const hours = Array.from({ length: 12 }, (_, i) =>
-    (i + 1).toString().padStart(2, "0")
+    (i + 1).toString().padStart(2, "0"),
   );
   const minutes = ["00", "15", "30", "45"];
   const periods = ["AM", "PM"];
@@ -62,13 +56,22 @@ const IOSTimePicker = ({ selectedTime, onTimeSelect }) => {
 
   return (
     <View style={styles.container}>
+      <Text style={styles.selectTimeTitle}>Select Time</Text>
+
+      <View style={styles.labelsRow}>
+        <Text style={styles.labelText}>Hour</Text>
+        <Text style={styles.labelText}>Minute</Text>
+        <Text style={styles.labelText}>Period</Text>
+      </View>
+
       <View style={styles.pickerRow}>
+        {/* Hour Column */}
         <View style={styles.column}>
           <TouchableOpacity
             style={styles.arrowButton}
             onPress={() => handleHourChange("up")}
           >
-            <Ionicons name="chevron-up" size={24} color="#999" />
+            <Ionicons name="chevron-up" size={24} color="#e74c3c" />
           </TouchableOpacity>
           <View style={styles.valueContainer}>
             <Text style={styles.value}>{selectedHour}</Text>
@@ -77,18 +80,19 @@ const IOSTimePicker = ({ selectedTime, onTimeSelect }) => {
             style={styles.arrowButton}
             onPress={() => handleHourChange("down")}
           >
-            <Ionicons name="chevron-down" size={24} color="#999" />
+            <Ionicons name="chevron-down" size={24} color="#e74c3c" />
           </TouchableOpacity>
         </View>
 
         <Text style={styles.separator}>:</Text>
 
+        {/* Minute Column */}
         <View style={styles.column}>
           <TouchableOpacity
             style={styles.arrowButton}
             onPress={() => handleMinuteChange("up")}
           >
-            <Ionicons name="chevron-up" size={24} color="#999" />
+            <Ionicons name="chevron-up" size={24} color="#e74c3c" />
           </TouchableOpacity>
           <View style={styles.valueContainer}>
             <Text style={styles.value}>{selectedMinute}</Text>
@@ -97,16 +101,17 @@ const IOSTimePicker = ({ selectedTime, onTimeSelect }) => {
             style={styles.arrowButton}
             onPress={() => handleMinuteChange("down")}
           >
-            <Ionicons name="chevron-down" size={24} color="#999" />
+            <Ionicons name="chevron-down" size={24} color="#e74c3c" />
           </TouchableOpacity>
         </View>
 
+        {/* Period Column */}
         <View style={styles.column}>
           <TouchableOpacity
             style={styles.arrowButton}
             onPress={handlePeriodChange}
           >
-            <Ionicons name="chevron-up" size={24} color="#999" />
+            <Ionicons name="chevron-up" size={24} color="#e74c3c" />
           </TouchableOpacity>
           <View style={styles.valueContainer}>
             <Text style={styles.valuePeriod}>{selectedPeriod}</Text>
@@ -115,7 +120,7 @@ const IOSTimePicker = ({ selectedTime, onTimeSelect }) => {
             style={styles.arrowButton}
             onPress={handlePeriodChange}
           >
-            <Ionicons name="chevron-down" size={24} color="#999" />
+            <Ionicons name="chevron-down" size={24} color="#e74c3c" />
           </TouchableOpacity>
         </View>
       </View>
@@ -131,6 +136,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e0e0e0",
   },
+  selectTimeTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#1a1a1a",
+    marginBottom: 16,
+    textAlign: "center",
+  },
+  labelsRow: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    marginBottom: 12,
+    paddingHorizontal: 10,
+  },
+  labelText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#666",
+    width: 80,
+    textAlign: "center",
+  },
   pickerRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -141,6 +167,8 @@ const styles = StyleSheet.create({
   },
   arrowButton: {
     padding: 8,
+    width: 40,
+    alignItems: "center",
   },
   valueContainer: {
     paddingVertical: 12,
@@ -150,17 +178,22 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     minWidth: 70,
     alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
+    borderWidth: 2,
+    borderColor: "#e74c3c",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
   },
   value: {
     fontSize: 32,
-    fontWeight: "600",
+    fontWeight: "700",
     color: "#1a1a1a",
   },
   valuePeriod: {
     fontSize: 24,
-    fontWeight: "600",
+    fontWeight: "700",
     color: "#1a1a1a",
   },
   separator: {

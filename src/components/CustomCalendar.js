@@ -42,13 +42,13 @@ const CustomCalendar = ({ selectedDate, onDateSelect }) => {
 
   const handlePrevMonth = () => {
     setCurrentMonth(
-      new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1)
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1),
     );
   };
 
   const handleNextMonth = () => {
     setCurrentMonth(
-      new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1)
+      new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1),
     );
   };
 
@@ -102,26 +102,29 @@ const CustomCalendar = ({ selectedDate, onDateSelect }) => {
       days.push(
         <TouchableOpacity
           key={day}
-          style={[
-            styles.dayCell,
-            selected && styles.selectedDay,
-            today && !selected && styles.todayDay,
-            past && styles.pastDay,
-          ]}
+          style={styles.dayCell}
           onPress={() => handleDateSelect(day)}
           disabled={past}
         >
-          <Text
+          <View
             style={[
-              styles.dayText,
-              selected && styles.selectedDayText,
-              today && !selected && styles.todayDayText,
-              past && styles.pastDayText,
+              styles.dayContent,
+              selected && styles.selectedDay,
+              today && !selected && styles.todayDay,
             ]}
           >
-            {day}
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={[
+                styles.dayText,
+                selected && styles.selectedDayText,
+                today && !selected && styles.todayDayText,
+                past && styles.pastDayText,
+              ]}
+            >
+              {day}
+            </Text>
+          </View>
+        </TouchableOpacity>,
       );
     }
 
@@ -205,7 +208,14 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     alignItems: "center",
     justifyContent: "center",
-    padding: 4,
+    padding: 2,
+  },
+  dayContent: {
+    width: 32,
+    height: 32,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
   dayText: {
     fontSize: 15,
@@ -213,7 +223,6 @@ const styles = StyleSheet.create({
   },
   selectedDay: {
     backgroundColor: "#e74c3c",
-    borderRadius: 20,
   },
   selectedDayText: {
     color: "#fff",
@@ -222,17 +231,13 @@ const styles = StyleSheet.create({
   todayDay: {
     borderWidth: 2,
     borderColor: "#e74c3c",
-    borderRadius: 20,
   },
   todayDayText: {
     color: "#e74c3c",
     fontWeight: "600",
   },
-  pastDay: {
-    opacity: 0.3,
-  },
   pastDayText: {
-    color: "#999",
+    color: "#ccc",
   },
 });
 

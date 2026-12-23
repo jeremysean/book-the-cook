@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const parseJson = require("../config/parseJson");
 
 // @desc    Create new booking
 // @route   POST /api/bookings
@@ -61,7 +62,7 @@ const createBooking = async (req, res, next) => {
 
     const booking = {
       ...newBooking[0],
-      menu_orders: JSON.parse(newBooking[0].menu_orders || "[]"),
+      menu_orders: parseJson(newBooking[0].menu_orders),
     };
 
     res.status(201).json({
@@ -103,7 +104,7 @@ const getUserBookings = async (req, res, next) => {
     // Parse JSON fields
     const parsedBookings = bookings.map((booking) => ({
       ...booking,
-      menu_orders: JSON.parse(booking.menu_orders || "[]"),
+      menu_orders: parseJson(booking.menu_orders),
     }));
 
     res.json({
@@ -142,7 +143,7 @@ const getBookingById = async (req, res, next) => {
 
     const booking = {
       ...bookings[0],
-      menu_orders: JSON.parse(bookings[0].menu_orders || "[]"),
+      menu_orders: parseJson(bookings[0].menu_orders),
     };
 
     res.json({
@@ -217,7 +218,7 @@ const updateBooking = async (req, res, next) => {
       success: true,
       data: {
         ...updatedBooking[0],
-        menu_orders: JSON.parse(updatedBooking[0].menu_orders || "[]"),
+        menu_orders: parseJson(updatedBooking[0].menu_orders),
       },
       message: "Booking updated successfully",
     });
@@ -306,7 +307,7 @@ const cancelBooking = async (req, res, next) => {
       success: true,
       data: {
         ...updatedBooking[0],
-        menu_orders: JSON.parse(updatedBooking[0].menu_orders || "[]"),
+        menu_orders: parseJson(updatedBooking[0].menu_orders),
       },
       message: "Booking cancelled successfully",
     });

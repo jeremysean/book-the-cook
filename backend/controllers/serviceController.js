@@ -1,4 +1,5 @@
 const db = require("../config/database");
+const parseJson = require("../config/parseJson");
 
 // @desc    Get all services
 // @route   GET /api/services
@@ -29,7 +30,7 @@ const getServices = async (req, res, next) => {
     // Parse JSON fields
     const parsedServices = services.map((service) => ({
       ...service,
-      features: JSON.parse(service.features || "[]"),
+      features: parseJson(service.features),
     }));
 
     res.json({
@@ -69,7 +70,7 @@ const getServiceById = async (req, res, next) => {
 
     const service = {
       ...services[0],
-      features: JSON.parse(services[0].features || "[]"),
+      features: parseJson(services[0].features),
       testimonials,
     };
 
@@ -134,7 +135,7 @@ const createService = async (req, res, next) => {
       success: true,
       data: {
         ...newService[0],
-        features: JSON.parse(newService[0].features || "[]"),
+        features: parseJson(newService[0].features),
       },
       message: "Service created successfully",
     });

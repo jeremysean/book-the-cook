@@ -3,6 +3,11 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 require("dotenv").config();
 
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is not set. Copy .env.example to .env and set it.");
+  process.exit(1);
+}
+
 const { errorHandler, notFound } = require("./middleware/errorHandler");
 
 // Import routes

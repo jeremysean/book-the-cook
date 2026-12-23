@@ -41,7 +41,7 @@ const register = async (req, res, next) => {
     // Generate JWT token
     const token = jwt.sign(
       { id: newUser[0].id },
-      process.env.JWT_SECRET || "your-secret-key",
+      process.env.JWT_SECRET,
       { expiresIn: "30d" },
     );
 
@@ -92,7 +92,7 @@ const login = async (req, res, next) => {
     // Generate JWT token
     const token = jwt.sign(
       { id: user.id },
-      process.env.JWT_SECRET || "your-secret-key",
+      process.env.JWT_SECRET,
       { expiresIn: "30d" },
     );
 

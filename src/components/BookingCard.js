@@ -7,7 +7,7 @@ const BookingCard = ({ booking, onCancel, onDelete }) => {
   const serviceName =
     booking?.service_name || booking?.serviceName || "Restaurant";
   const bookingDate =
-    booking?.booking_date || booking?.bookingDate || booking?.date || "";
+    booking?.date || booking?.booking_date || "";
   const bookingTime =
     booking?.booking_time || booking?.bookingTime || booking?.time || "";
   const partySize = booking?.party_size || booking?.partySize || 1;

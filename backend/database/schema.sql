@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS testimonials (
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
 
+-- Sample data. The prices, ratings and reviews are invented.
 INSERT INTO services (name, short_name, description, cuisine, image, duration, base_price, display_price, rating, total_reviews, address, operating_hours, features) VALUES
 ('Akira Back Jakarta - Table Reservation', 'Akira Back Jakarta', 'Experience exceptional Japanese Fusion dining at Akira Back Jakarta. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'Japanese Fusion', 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800', '2 hours', 500000, 'Rp 500.000', 4.8, 324, 'SCBD, South Jakarta', '11:00 - 23:00', '["Air Conditioned", "Free WiFi", "Parking Available", "Wheelchair Accessible", "Outdoor Seating"]'),
 ('Union Brasserie - Table Reservation', 'Union Brasserie', 'Experience exceptional French dining at Union Brasserie. Our restaurant offers a perfect blend of ambiance, culinary excellence, and impeccable service. Whether you''re celebrating a special occasion or enjoying a casual meal, we ensure every visit is memorable.', 'French', 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800', '2 hours', 300000, 'Rp 300.000', 4.7, 267, 'Plaza Indonesia, Central Jakarta', '10:00 - 22:00', '["Air Conditioned", "Free WiFi", "Parking Available", "Live Music"]'),

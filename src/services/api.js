@@ -1,10 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// Change this to your computer's IP address when testing on physical device
-// Use 'localhost' only for iOS simulator or Android emulator
-const API_URL = "http://10.41.114.49:5000/api";
-// For physical device testing, use: const API_URL = 'http://YOUR_IP_ADDRESS:5000/api';
-// Example: const API_URL = 'http://192.168.1.100:5000/api';
+// Set EXPO_PUBLIC_API_URL to your computer's address when you test on a phone.
+const API_URL =
+  process.env.EXPO_PUBLIC_API_URL || "http://localhost:5000/api";
 
 // Helper function to get auth token
 const getToken = async () => {
